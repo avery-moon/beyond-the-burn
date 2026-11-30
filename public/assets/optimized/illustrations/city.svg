@@ -1,0 +1,14 @@
+<svg width="1440" height="810" viewBox="0 0 1440 810" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#202c39"/><stop offset=".75" stop-color="#d0a17a"/><stop offset="1" stop-color="#b78162"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#f4c995" stop-opacity=".9"/><stop offset="1" stop-color="#e2a076" stop-opacity="0"/></radialGradient>
+ <pattern id="windows" width="25" height="33" patternUnits="userSpaceOnUse"><path d="M4 6h10v17H4z" fill="#ccaa84" opacity=".37"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h1440v810H0z"/>
+<circle cx="1035" cy="290" r="196" fill="url(#halo)"/><circle cx="1035" cy="290" r="40" fill="#eac394" opacity=".68"/>
+<path d="M0 620V435H138V388h119v161h100V466h68v-90h124v90h58v175h122V425h84v64h122v-68h81v142h153V417h61v-66h103v110h107v160z" fill="#645760" opacity=".53"/>
+<path d="M0 705V554h109V445h235v130h83v131h454V608h101V535h177v80h95V493h199v317H0z" fill="#1f2a34"/>
+<path d="M119 458h214v118H119zM997 553h150v153H997zM1267 509h173v194h-173z" fill="url(#windows)"/>
+<path d="M0 752Q375 702 716 730t724 22v58H0z" fill="#111b23"/>
+<path d="M546 742v-149m-20 0h40m211 133V617m-18 0h36" stroke="#293744" stroke-width="7"/>
+</svg>

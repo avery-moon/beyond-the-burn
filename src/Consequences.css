@@ -1,0 +1,48 @@
+.solar-note { background: #e7e2d4; padding-block: clamp(2.1rem, 5vw, 4rem); }
+.solar-note-layout { display: grid; justify-items: center; gap: .85rem; text-align: center; }
+.solar-note h2 { font: 400 clamp(2.1rem, 4.6vw, 4.1rem)/1 var(--serif); letter-spacing: -.04em; }
+.solar-note p, .ground-air-layout p { margin-bottom: .7rem; max-width: 53ch; }
+.ground-air { background: #101e2a; color: #edf1ec; }
+.ground-air-frame { position: relative; isolation: isolate; min-height: clamp(420px, 67svh, 760px); display: grid; align-items: end; }
+.ground-air-frame img, .ground-air-frame::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.ground-air-frame img { object-fit: cover; object-position: center 46%; }
+.ground-air-frame::after { content: ''; background: linear-gradient(0deg, #101e2a 1%, #101e2acd 37%, #101e2a19 100%); z-index: -1; }
+.ground-air-frame .wrap { padding-block: clamp(3rem, 7vw, 6rem) 2rem; }
+.ground-air-frame h2, .story-ending h2, .story-question h2 { font: 400 clamp(2.9rem, 6.8vw, 7.3rem)/.94 var(--serif); letter-spacing: -.064em; text-wrap: balance; max-width: 17ch; }
+.ground-air-frame h2 + p { margin: 1.2rem 0; max-width: 48ch; }
+.ground-air-credit { font-size: var(--reference-size); color: #c5d3d9; }
+.ground-air-layout { display: grid; grid-template-columns: .92fr 1.08fr; gap: 2rem clamp(2rem, 7vw, 7rem); padding-block: 2rem clamp(3rem, 8vw, 7rem); }
+.ground-air-controls { padding: 0; border: 0; margin: 0 0 1.4rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+.ground-air-controls legend { padding: 0; font-weight: 650; margin-bottom: .75rem; }
+.ground-air-controls button { padding: .55rem .8rem; border: 1px solid #76939f; background: transparent; color: #e1f0f0; }
+.ground-air-controls button[aria-pressed="true"] { background: #b8d5d9; color: #102630; border-color: #b8d5d9; }
+.ground-air-report { border-top: 1px solid #76939f; padding-top: .8rem; }
+.ground-air-when { font-size: .875rem; color: #b9cfd6; }
+.ground-air-layout .ground-air-value { font: 400 clamp(4rem, 9vw, 8.8rem)/.95 var(--serif); letter-spacing: -.018em; font-variant-numeric: lining-nums tabular-nums; color: #b8d5d9; margin-block: .55rem .5rem; }
+.ground-air-report h3 { font-size: 1rem; margin-bottom: .85rem; }
+.story-ending { background: #0b1720; color: #ecece1; padding-block: clamp(1.9rem, 4.7vw, 4rem); }
+.story-ending-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 4rem; margin-top: 2.2rem; }
+.story-ending-answers p, .story-ending-action p { max-width: 53ch; }
+.story-ending-action { border-top: 1px solid #78909b; margin-top: clamp(2rem, 6vw, 4rem); padding-top: 1.5rem; }
+.story-ending-action h3 { font: 400 clamp(1.6rem, 3.3vw, 2.6rem)/1.12 var(--serif); margin-bottom: .6rem; }
+.story-ending-action a { display: inline-block; margin: .85rem 1.25rem 0 0; color: #b8d5d9; }
+.story-question { padding-block: clamp(1.8rem, 4.8vw, 4.5rem); color: #f4eadb; background: linear-gradient(#101c22, #101b24); }
+.story-question h2 { max-width: 23ch; font-size: clamp(2.6rem, 5.6vw, 5.75rem); }
+.story-question p { margin-top: .9rem; max-width: 59ch; }
+.evidence-reveal { animation: evidence-reveal .42s ease-out both; }
+@keyframes evidence-reveal { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 700px) {
+  .ground-air-layout, .story-ending-answers { grid-template-columns: minmax(0, 1fr); }
+}
+
+.story-ending { background: #dedbca; color: #242b27; }
+.ending-fieldnotes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem clamp(2.5rem, 7vw, 8rem); align-items: center; }
+.ending-fieldnotes h2 { font-size: clamp(3.5rem, 7vw, 7rem); max-width: 11ch; }
+.ending-fieldnotes header p { max-width: 40ch; margin-top: 1.3rem; }
+.ending-fieldnotes header a { display: inline-block; margin-top: .8rem; color: #344d38; }
+.ending-actions section { padding: 0 0 1.35rem; margin-bottom: 1.35rem; border-bottom: 1px solid #a5a697; }
+.ending-actions section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.ending-actions h3 { font: 400 clamp(1.55rem, 2.8vw, 2.45rem)/1.1 var(--serif); margin-bottom: .55rem; }
+.ending-actions p { max-width: 55ch; }
+.ending-actions a { display: inline-block; margin: .65rem 1.1rem 0 0; color: #344d38; }
+@media (max-width: 800px) { .ending-fieldnotes { grid-template-columns: minmax(0, 1fr); } }

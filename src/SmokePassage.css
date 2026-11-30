@@ -1,0 +1,47 @@
+.smoke-passage { background: #132c3d; color: #fff4e7; }
+.smoke-passage-frame {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: 69svh;
+  background: radial-gradient(ellipse at 78% 23%, #b57646, transparent 47%),
+    linear-gradient(168deg, #192932 9%, #503d38 40%, #947154 48%, #424148 68%, #171a1e 85%);
+}
+.smoke-passage-frame::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, #111315 1%, #111315b8 34%, transparent 78%);
+}
+/* A veil closes the shot before the adjacent light lab comes into view. */
+.smoke-passage-frame::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 40% 18%, #88735d 0%, #344652 54%, #132c3d 96%);
+  opacity: var(--passage-veil, 0);
+}
+.smoke-passage-canvas, .smoke-passage-still {
+  z-index: -2;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.smoke-passage-still { object-fit: cover; }
+.smoke-passage-canvas { opacity: 0; }
+.smoke-passage[data-rendering] canvas { opacity: 1; }
+.smoke-passage-copy { padding-block: 4rem clamp(1.8rem, 6vh, 5rem); }
+.smoke-passage h2 {
+  font: 400 clamp(3.7rem, 9vw, 9.3rem)/.94 var(--serif);
+  letter-spacing: -.064em;
+  text-wrap: balance;
+}
+.smoke-passage h2 + p { max-width: 35ch; margin-top: 1.1rem; font-size: clamp(1.05rem, 2vw, 1.35rem); }
+@media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .smoke-passage { min-height: 137svh; }
+  .smoke-passage-frame { position: sticky; top: 0; min-height: 100svh; }
+}

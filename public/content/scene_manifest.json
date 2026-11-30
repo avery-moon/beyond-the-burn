@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "document": {
+    "title": "Beyond the Burn",
+    "subtitle": "Canadian wildfire smoke, July 2026",
+    "audience": "Portfolio reviewers and potential employers, with secondary relevance to grid, agriculture, health and public operations teams.",
+    "intended_response": "Follow the links between distant fires, daylight, power, and public life. Examine the evidence and see where preparedness can change the response.",
+    "chapters": {
+      "prologue": "Prologue",
+      "light": "When Smoke Blocks the Sun",
+      "air": "Beyond the Burn",
+      "end": "Prepare beyond the fire line"
+    },
+    "editions": {
+      "public": "Licensed and sourced documentary edition.",
+      "local-preview": "Private preview with provisional AirNow and derived ISO-NE series."
+    },
+    "chrome": {
+      "begin": "Begin",
+      "next": "Next scene",
+      "back": "Previous scene",
+      "research": "Research & methods",
+      "transcript": "Read transcript",
+      "explore": "Explore data",
+      "resume": "Return to story",
+      "table": "View data table",
+      "playDates": "Play archive days",
+      "pause": "Pause",
+      "unavailable": "No usable data for this selection",
+      "approx": "Approximate historical category"
+    },
+    "periods": {
+      "early": "Early-July reference · July 1–13",
+      "event": "Event window · July 14–20",
+      "late": "Late-July reference · July 21–31"
+    }
+  },
+  "scenes": [
+    {
+      "id": "opening",
+      "chapter": "prologue",
+      "title": "Beyond the Burn",
+      "body": "In July 2026, satellites followed smoke from Canadian wildfires across the Great Lakes toward the Atlantic.",
+      "caption": "Archival orbit photograph · Apollo 17 · December 1972.",
+      "claimIds": [
+        "E02"
+      ],
+      "sourceIds": [
+        "E01-0",
+        "E02-0",
+        "NASA23",
+        "NASA26"
+      ],
+      "assetIds": [
+        "earth"
+      ],
+      "methodAnchor": "overview",
+      "methodUrl": "/research#overview",
+      "transition": "A still Earth grows slowly into frame. Cut to the dated satellite image after Begin; no simulated geographic zoom between unrelated images.",
+      "interaction": "Begin or jump to a chapter. Focus the next heading only after explicit navigation.",
+      "accessibleFallback": "Use the same still, title and controls without motion.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    },
+    {
+      "id": "prologue",
+      "chapter": "prologue",
+      "title": "Two summers of smoke",
+      "body": "In June 2023, smoke from Canadian fires spread across the northeastern United States. Three years later, satellites saw smoke over parts of the same region. In 2026, the worst day fell on different dates in different places.",
+      "caption": "Two archival satellite views: June 7, 2023 · GOES-16; July 14, 2026 · NOAA-21 VIIRS. NASA Earth Observatory and NOAA.",
+      "claimIds": [
+        "E01",
+        "E02"
+      ],
+      "sourceIds": [
+        "E01-0",
+        "E02-0",
+        "NASA23",
+        "NASA26"
+      ],
+      "assetIds": [
+        "smoke23",
+        "smoke26"
+      ],
+      "methodAnchor": "archive-context",
+      "methodUrl": "/research#archive-context",
+      "transition": "Two full photographs in an editorial diptych, with dates below the frame.",
+      "interaction": "Switch dates or view side by side; figures appear as two equal-weight captions, with NOAA attribution and definition beside the figures. No time morph or fitted trend line.",
+      "accessibleFallback": "Stack both frames and captions in reading order.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    },
+    {
+      "id": "follow-smoke",
+      "chapter": "light",
+      "title": "From Ontario to Pennsylvania",
+      "body": "On July 13, NOAA satellites picked up fires near the Ontario–Minnesota border. Smoke spread east into the Midwest and Northeast. NOAA analysts drew the visible extent of the plume each day.",
+      "caption": "NOAA HMS analyst-mapped smoke · UTC archive days. Light, medium and heavy describe the mapped plume. The polygons give no reading at breathing height.",
+      "claimIds": [
+        "E02"
+      ],
+      "sourceIds": [
+        "E01-0",
+        "E02-0",
+        "NASA23",
+        "NASA26"
+      ],
+      "assetIds": [
+        "smoke26",
+        "goes26",
+        "ne-countries",
+        "ne-states"
+      ],
+      "methodAnchor": "smoke-map",
+      "methodUrl": "/research#smoke-map",
+      "transition": "Hard cut from VIIRS still to regional map. Show the NOAA GOES-19 sequence in a small separate documentary inset so its geographic extent and frame time remain legible.",
+      "interaction": "Default map July 14. Date buttons/scrubber July 1–31, toggle density and optional map play; show timestamp range for selected feature. Manual separate playback of 7-second GOES-19 sequence.",
+      "accessibleFallback": "Pinned regional SVG with date buttons, plus list of relevant mapped overlaps and embedded satellite still.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    },
+    {
+      "id": "light-lab",
+      "chapter": "light",
+      "title": "What smoke does to sunlight",
+      "body": "Smoke can block some of the sunlight you’d get under a clear sky and scatter some of it in new directions. Change the sky below to see where the light goes.",
+      "caption": "The amount of sunlight reaching the ground depends on smoke, sun angle and weather.",
+      "claimIds": [
+        "E08"
+      ],
+      "sourceIds": [
+        "E08-0"
+      ],
+      "assetIds": [
+        "light"
+      ],
+      "methodAnchor": "light-model",
+      "methodUrl": "/research#light-model",
+      "transition": "A drawn horizon dissolves to the surface of a detector. Draw straight paths and paths changing direction at particles; allow absorbed paths to end.",
+      "interaction": "Three buttons: Clear, Some haze, Dense haze. Show direct and diffuse paths with different stroke patterns. No sliders with numbers or calculated readings.",
+      "accessibleFallback": "Static illustrations with text equivalents for each preset.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    },
+    {
+      "id": "measurement",
+      "chapter": "light",
+      "title": "A morning at Penn State",
+      "body": "At the Penn State radiation station, two July mornings offered a close comparison. For similar sun angles and airport reports of clear skies, direct-beam irradiance was 31.9% lower on July 14 than on July 13. Diffuse horizontal irradiance more than doubled. The diffuse share went from 15.3% to 35.7%. Across July 14–20, average daily total horizontal sunlight was higher than in the early-July reference period. Clouds, humidity and smoke can all change these readings.",
+      "caption": "SURFRAD, July 13–14 AM EDT. Same four sun-angle bins, 117 vs 116 selected minutes. The nearby airport supplied the sky reports.",
+      "claimIds": [
+        "A01",
+        "A02"
+      ],
+      "sourceIds": [
+        "SURFRAD",
+        "UNV"
+      ],
+      "assetIds": [
+        "station"
+      ],
+      "methodAnchor": "radiation",
+      "methodUrl": "/research#radiation",
+      "transition": "A restrained archive photo inset opens into a dark chart field with generous axis space.",
+      "interaction": "Four separate metrics: total horizontal (GHI), direct normal (DNI), diffuse horizontal (DHI), diffuse share. Toggle All of July or Peak smoke mornings; include daily cloud context on its own axis. Show units, sample counts and daily completeness.",
+      "accessibleFallback": "Accessible paired comparison table and full July daily table.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    },
+    {
+      "id": "energy",
+      "chapter": "light",
+      "title": "What the grid had to forecast",
+      "body": "Smoke can cut solar production while cooler conditions reduce air-conditioning demand. In New England, the regional operator estimated that smoke cut solar output by up to about half at times on July 15 and 16. On July 15, actual grid demand fell more than 4,000 megawatts below forecast at times. The operator reported that the grid remained reliable.",
+      "caption": "ISO New England reporting · short-term power in MW. Archival solar field photograph · Nevada, 2007.",
+      "claimIds": [
+        "E04",
+        "E05"
+      ],
+      "sourceIds": [
+        "E04-0",
+        "E05-0",
+        "E05-1"
+      ],
+      "assetIds": [
+        "solar"
+      ],
+      "methodAnchor": "energy",
+      "methodUrl": "/research#energy",
+      "transition": "Slow move along panel rows, then cut to a two-branch diagram with arrows labeled “Less cooling” and “Less solar behind the meter.”",
+      "interaction": "Choose a branch to reveal its direction of effect on grid demand. Public edition adds selectable July 15 demand and July 15–16 solar evidence cards.",
+      "accessibleFallback": "Text block explains both mechanisms and the ISO report; no graphic required.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    },
+    {
+      "id": "canopy",
+      "chapter": "light",
+      "title": "Light below the top leaves",
+      "body": "Light that scatters can reach leaves shaded by the ones above. If smoke dims the whole field, the plants can still end up with less light to grow. In Ohio, corn, soybeans and wheat had their highest statewide yields in ten years in 2023, despite the haze. A smoky summer on its own tells us little about the harvest.",
+      "caption": "Illustration · a generic plant canopy. The Ohio analysis describes the 2023 growing season.",
+      "claimIds": [
+        "E07",
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "sourceIds": [
+        "E07-0",
+        "E08-0",
+        "E09-0",
+        "E10-0"
+      ],
+      "assetIds": [
+        "canopy"
+      ],
+      "methodAnchor": "canopy",
+      "methodUrl": "/research#canopy",
+      "transition": "Keep leaf strata still as light direction changes. Field palette replaces the earlier charcoal and gold.",
+      "interaction": "Toggle Direct light, More scattered light, Very dim light. Label the comparison qualitative and present the documented Ohio counterpoint beside it.",
+      "accessibleFallback": "Static cross-section and text for each light state.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    },
+    {
+      "id": "reproduction",
+      "chapter": "light",
+      "title": "Can smoke make it harder for bees to pollinate?",
+      "body": "If smoke arrives while apples or blueberries are in bloom, it could change how often bees visit the flowers. In one experiment with wildflowers, a solitary bee made fewer visits when the flowers got less light and more heat. We still need field studies to find out what happens to crops during wildfire smoke.",
+      "caption": "Honey bee on flowers · Peggy Greb, USDA ARS · context photograph. Crop profiles describe general reproductive biology.",
+      "claimIds": [
+        "E12",
+        "E13",
+        "E14",
+        "C01"
+      ],
+      "sourceIds": [
+        "BLUEREF",
+        "CORN",
+        "E07-0",
+        "E12-0",
+        "E13-0",
+        "E14-0",
+        "SOY",
+        "TREE",
+        "VINE",
+        "WHEATREF"
+      ],
+      "assetIds": [
+        "bee",
+        "canopy"
+      ],
+      "methodAnchor": "crop-explorer",
+      "methodUrl": "/research#crop-explorer",
+      "transition": "Move from leaves to close-up flower. The seven crop names sit in one plain selector, with one profile visible.",
+      "interaction": "Choose a crop. Show pollination, stage to inspect and a research question. Reveal evidence methods for each insect study; distinguish all treatments from the July event.",
+      "accessibleFallback": "Seven profiles in a linear list under the photograph.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    },
+    {
+      "id": "bridge",
+      "chapter": "light",
+      "title": "What the sky can tell us",
+      "body": "Analysts mapped heavy smoke over the Penn State radiation site on July 14. A plume seen from above can occupy a different layer from the air a surface monitor samples. Ground measurements help tell those stories apart.",
+      "caption": "NOAA HMS, Penn State site · daily maximum mapped density, July 14 UTC.",
+      "claimIds": [
+        "A07"
+      ],
+      "sourceIds": [
+        "HMS",
+        "HMSEPA"
+      ],
+      "assetIds": [
+        "ne-countries",
+        "ne-states",
+        "station"
+      ],
+      "methodAnchor": "bridge",
+      "methodUrl": "/research#bridge",
+      "transition": "Use the same pin from the map and visually separate it from a nearby ground monitor in private preview.",
+      "interaction": "Select July 13–16. Public mode shows mapped density where available, with a diagrammatic surface/aloft distinction; private mode synchronizes UTC archive dates and nearby EDT daily concentration by calendar label.",
+      "accessibleFallback": "Two labeled rows on each day; text states the two clocks and limits.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    },
+    {
+      "id": "exposure",
+      "chapter": "air",
+      "title": "From a plume to a reading",
+      "body": "The map shows where analysts identified smoke from above. A ground monitor reports the concentration at one place and time. Select a documented location to see what was reported there during the July event.",
+      "caption": "HMS archive in UTC · concentration and agency-reported AQI use distinct measures.",
+      "claimIds": [
+        "E02",
+        "E20",
+        "E22"
+      ],
+      "sourceIds": [
+        "E01-0",
+        "E02-0",
+        "E20-0",
+        "E22-0",
+        "E22-1",
+        "E22-2",
+        "NASA23",
+        "NASA26"
+      ],
+      "assetIds": [
+        "ne-countries",
+        "ne-states",
+        "smoke26"
+      ],
+      "methodAnchor": "exposure-atlas",
+      "methodUrl": "/research#exposure-atlas",
+      "transition": "Return to the regional map with the same camera position as the first map. Keep city/report markers visually distinct from local-preview monitor points.",
+      "interaction": "Public mode offers report markers for Virginia, Minnesota and New York City, and optional HMS layer with independent date controls. Agency summaries describe the dates and measures without filling intervening hours. Local mode adds site select, calendar, UTC-hour series and EDT daily values. Distinguish selected day from report date and label both.",
+      "accessibleFallback": "Print report cards and mapped-date summaries; local station table available with equivalent filter.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    },
+    {
+      "id": "extremes",
+      "chapter": "air",
+      "title": "One hour in northern Minnesota",
+      "body": "At 7 a.m. in Virginia, Minnesota, a monitor recorded an hourly fine-particle concentration of 1,131.4 micrograms per cubic meter, according to Minnesota DNR. An hourly concentration and an average over a full day answer different questions.",
+      "caption": "Minnesota DNR · July 16, 2026 · 7 a.m. CDT / 12:00 UTC · one hourly concentration.",
+      "claimIds": [
+        "E22"
+      ],
+      "sourceIds": [
+        "E22-0",
+        "E22-1",
+        "E22-2"
+      ],
+      "assetIds": [
+        "ne-countries",
+        "ne-states"
+      ],
+      "methodAnchor": "extremes",
+      "methodUrl": "/research#extremes",
+      "transition": "One report comes forward against the regional atlas. In local preview add a separate panel for station days and state medians.",
+      "interaction": "Show report time in UTC and CDT. For local preview toggle Hourly station, Daily station, State medians. Keep distinct headings and plot axes; show valid hours beside every daily mean.",
+      "accessibleFallback": "Separate text and tables for each resolution.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    },
+    {
+      "id": "particle-scale",
+      "chapter": "air",
+      "title": "Small enough to breathe in",
+      "body": "PM₂.₅ is fine particulate matter about 2.5 micrometers across and smaller. These particles can get deep into the lungs. Smoke can aggravate asthma and other existing heart and lung conditions. For current conditions, check official local air quality and follow local health guidance.",
+      "caption": "Illustration · fine particles alongside a strand of hair. Particle sizes and positions are schematic.",
+      "claimIds": [
+        "H01"
+      ],
+      "sourceIds": [
+        "CDC",
+        "EPAPM",
+        "NIOSH"
+      ],
+      "assetIds": [
+        "particles"
+      ],
+      "methodAnchor": "particle-scale",
+      "methodUrl": "/research#particle-scale",
+      "transition": "Zoom into a diagram, beginning from the strand. No live or inferred individual risk score.",
+      "interaction": "Reveal What is PM₂.₅? and How is AQI different? in place. The AQI is an index with health categories; concentration is mass per volume.",
+      "accessibleFallback": "Present both definitions in the text with EPA and CDC links.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    },
+    {
+      "id": "healthcare",
+      "chapter": "air",
+      "title": "What emergency departments saw",
+      "body": "Michigan health officials reported about twice as many asthma-related emergency visits from July 16 to 19 as in the same four days a week earlier. Air-quality-related respiratory visits were about 20% higher. Wisconsin reported more than 2,000 severe-asthma emergency visits in July, against a July average of about 1,600 in 2021–25. The states counted different groups over different spans of time.",
+      "caption": "Emergency department surveillance · Michigan MDHHS and Wisconsin DNR/WI DHS. Two different measures and comparison periods.",
+      "claimIds": [
+        "E16",
+        "E18",
+        "H02"
+      ],
+      "sourceIds": [
+        "CDC23",
+        "E16-0",
+        "E18-0"
+      ],
+      "assetIds": [
+        "city"
+      ],
+      "methodAnchor": "healthcare",
+      "methodUrl": "/research#healthcare",
+      "transition": "Light typography on dark ground. Keep Michigan and Wisconsin in individually captioned editorial spreads, no charts mimicking the agencies’ graphics.",
+      "interaction": "Reveal Michigan, Wisconsin and the CDC 2023 study context separately. Unit captions stay attached. Include ED vs inpatient distinction and no causal increment.",
+      "accessibleFallback": "Show both reports and the optional 2023 note in reading order.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    },
+    {
+      "id": "everyday-life",
+      "chapter": "air",
+      "title": "A city changes its plans",
+      "body": "New York City reported an AQI peak of 289 as smoke arrived during a heat emergency. Nearly 600 cooling centers stayed open as places of refuge from both heat and smoke. The state distributed more than 100,000 masks at transit hubs. City schools and parks shifted some activities indoors. In Milwaukee, local reporting cited the city’s decision to suspend non-emergency field work.",
+      "caption": "New York City Emergency Management · July 19 retrospective. Wisconsin Public Radio · Milwaukee reporting. Skyline is an illustration.",
+      "claimIds": [
+        "E20",
+        "E21"
+      ],
+      "sourceIds": [
+        "E20-0",
+        "E21-0"
+      ],
+      "assetIds": [
+        "city"
+      ],
+      "methodAnchor": "public-response",
+      "methodUrl": "/research#public-response",
+      "transition": "From the skyline, move to a timeline set as annotated text, with white space between activities and geography labels.",
+      "interaction": "Open NYC timeline: July 14 advisory, July 15 reported arrival, July 16 city AQI peak, July 19 response recap. Milwaukee report is a separate link, not another stop on NYC’s timeline.",
+      "accessibleFallback": "All dates and attributions available as one chronological list.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    },
+    {
+      "id": "who-bears-risk",
+      "chapter": "air",
+      "title": "Who can get to cleaner air?",
+      "body": "People working outside may have fewer chances to step away from smoky air. People with asthma or other heart and lung conditions can be more sensitive to it. Preparing for the next episode means deciding how to move work indoors, where people can find cleaner air and how to tell them those places are open.",
+      "caption": "Illustration · a generic city. Practical guidance from CDC and NIOSH.",
+      "claimIds": [
+        "H01"
+      ],
+      "sourceIds": [
+        "CDC",
+        "EPAPM",
+        "NIOSH"
+      ],
+      "assetIds": [
+        "city"
+      ],
+      "methodAnchor": "preparedness",
+      "methodUrl": "/research#preparedness",
+      "transition": "A quieter, darker city crop puts attention on the text and links.",
+      "interaction": "Two choices reveal official guidance for individuals and for outdoor workplaces. Show informational links with no alerts from this retrospective.",
+      "accessibleFallback": "Both routes and links in one paragraph list.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    },
+    {
+      "id": "epilogue",
+      "chapter": "end",
+      "title": "Prepare beyond the fire line",
+      "body": "Forecast power demand and distributed solar together when smoke is in the outlook. In fields, record bloom and growth stages alongside light and exposure. Set smoke plans for outdoor work, keep cleaner-air spaces reachable and use emergency-visit surveillance to plan for surges. The same episode reaches each system on a different clock.",
+      "caption": "Editorial preparedness priorities based on the documented cases and public guidance.",
+      "claimIds": [
+        "E02",
+        "E05",
+        "E10",
+        "E16",
+        "E20",
+        "H01"
+      ],
+      "sourceIds": [
+        "CDC",
+        "E01-0",
+        "E02-0",
+        "E05-0",
+        "E05-1",
+        "E10-0",
+        "E16-0",
+        "E20-0",
+        "EPAPM",
+        "NASA23",
+        "NASA26",
+        "NIOSH"
+      ],
+      "assetIds": [
+        "earth",
+        "smoke26",
+        "ne-countries",
+        "ne-states"
+      ],
+      "methodAnchor": "conclusion",
+      "methodUrl": "/research#conclusion",
+      "transition": "Cut from a regional archive still to the quiet Apollo Earth frame.",
+      "interaction": "End on four individually linked research paths: Grid forecasting, Crops and pollinators, Outdoor work and clean air, Public health. Replay, jump to a chapter or open methods.",
+      "accessibleFallback": "Static closing photo and links.",
+      "editions": [
+        "public",
+        "local-preview"
+      ]
+    }
+  ]
+}

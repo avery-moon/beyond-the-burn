@@ -1,0 +1,19 @@
+<svg width="1440" height="810" viewBox="0 0 1440 810" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#192b32"/><stop offset="1" stop-color="#74644e"/></linearGradient>
+ <linearGradient id="leaf" x2=".1" y2="1"><stop stop-color="#c5bc79"/><stop offset=".48" stop-color="#637448"/><stop offset="1" stop-color="#273e34"/></linearGradient>
+ <g id="plant">
+ <path fill="none" stroke="#a1a160" stroke-width="5" d="M0 0Q9-164-15-441"/>
+ <g fill="url(#leaf)">
+  <path d="M1-121Q-66-245-208-237Q-103-159 1-121Z"/><path d="M0-157Q102-222 190-301Q73-286 0-157Z"/>
+  <path d="M-5-225Q-109-351-239-320Q-159-280-5-225Z"/><path d="M-8-269Q58-413 179-415Q87-368-8-269Z"/>
+  <path d="M-10-357Q-60-474-183-474Q-86-395-10-357Z"/><path d="M-12-397Q16-496 103-518Q29-452-12-397Z"/>
+ </g>
+ </g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1440v810H0z"/>
+<g stroke="#edce99" stroke-width="2" opacity=".6"><path d="M120 54L513 529M264 54l393 475M406 54l393 475M794 66l153 510M1130 55l-92 475M1399 66l-276 502"/></g>
+<path d="M0 670Q376 627 730 667T1440 672v138H0z" fill="#242923"/>
+<g opacity=".75"><use href="#plant" transform="translate(428 693) scale(.7)"/><use href="#plant" transform="translate(970 695) scale(.72)"/><use href="#plant" transform="translate(1290 687) scale(.65)"/></g>
+<use href="#plant" transform="translate(220 713) scale(.92)"/><use href="#plant" transform="translate(680 736) scale(1.07)"/><use href="#plant" transform="translate(1135 739) scale(.95)"/>
+</svg>
