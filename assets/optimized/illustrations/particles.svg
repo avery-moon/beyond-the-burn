@@ -1,0 +1,8 @@
+<svg width="1440" height="810" viewBox="0 0 1440 810" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="bg"><stop stop-color="#303d43"/><stop offset="1" stop-color="#101a23"/></radialGradient><linearGradient id="hair" x2="0" y2="1"><stop stop-color="#63483e"/><stop offset=".5" stop-color="#a4785b"/><stop offset="1" stop-color="#3e3736"/></linearGradient></defs>
+<path fill="url(#bg)" d="M0 0h1440v810H0z"/>
+<path d="M-15 418Q528 663 1451 375" stroke="url(#hair)" fill="none" stroke-width="64"/>
+<path d="M-15 409Q528 654 1451 366M-15 420Q528 664 1451 377M-15 427Q528 672 1451 386" stroke="#cca282" fill="none" stroke-opacity=".41" stroke-width="1.5"/>
+<g fill="#e8b77d"><circle cx="466" cy="318" r="1.14"/><circle cx="528" cy="315" r=".72"/><circle cx="581" cy="333" r=".83"/><circle cx="688" cy="305" r="1.09"/><circle cx="801" cy="382" r=".66"/><circle cx="955" cy="305" r="1.14"/></g>
+<circle cx="688" cy="305" r="72" fill="none" stroke="#d7ae87" stroke-width="1"/><path d="M743 260l93-80h129" fill="none" stroke="#d7ae87" stroke-width="1"/>
+</svg>
