@@ -76,7 +76,7 @@ function Photo({ asset, sizes, eager = false, onLoad }: { asset: Asset; sizes: s
 function Opening({ scene, story, earth }: { scene: Scene; story: StoryDocument; earth: Asset }) {
   const lastWord = scene.title.lastIndexOf(' ');
   return (
-    <section className="opening" id={scene.id} aria-labelledby="opening-title">
+    <section className="opening" id={scene.id} aria-labelledby="opening-title" data-scroll-scene>
       <div className="opening-shot">
         <div className="opening-art">
           <Photo asset={earth} sizes="100vw" eager />
@@ -172,7 +172,7 @@ function Prologue({ scene, assets, sources }: { scene: Scene; assets: Asset[]; s
   }, []);
 
   return (
-    <section className="prologue" id={scene.id} aria-labelledby="prologue-title">
+    <section className="prologue" id={scene.id} aria-labelledby="prologue-title" data-scroll-scene>
       <div className="wrap">
         <div className="prologue-intro">
           <div>

@@ -280,7 +280,7 @@ export default function Measurement({ scene }: { scene: Scene }) {
   const station = data?.station
   const sourceIds = new Set([...scene.sourceIds, 'HMS'])
 
-  return <section className="measurement" id={scene.id} aria-labelledby="measurement-title">
+  return <section className="measurement" id={scene.id} aria-labelledby="measurement-title" data-scroll-scene>
     <header className="measurement-arrival" data-photo={station ? 'true' : undefined}>
       {station && <figure className="measurement-station">
         <picture>

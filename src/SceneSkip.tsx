@@ -22,8 +22,9 @@ export function useEdgeSceneSkip() {
           event.deltaY <= Math.abs(event.deltaX) || !(event.target instanceof Element)) return;
       const width = document.documentElement.clientWidth;
       if (event.clientX >= 24 && event.clientX < width - 24) return;
-      const scene = event.target.closest<HTMLElement>('[data-scroll-scene]');
-      if (!scene || scene.getBoundingClientRect().bottom <= window.innerHeight) return;
+      const scene = event.target.closest<HTMLElement>('[data-scroll-scene]') ??
+        document.elementFromPoint(width / 2, event.clientY)?.closest<HTMLElement>('[data-scroll-scene]');
+      if (!scene || scene.getBoundingClientRect().bottom <= 1) return;
 
       event.preventDefault();
       if (event.timeStamp - lastSkip > 400) skipScene(scene, false);

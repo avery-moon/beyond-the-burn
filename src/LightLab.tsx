@@ -167,7 +167,7 @@ export default function LightLab({ scene }: { scene: Scene }) {
   const id = useId()
 
   return (
-    <section className="light-lab" id={scene.id} aria-labelledby={`${id}-heading`}>
+    <section className="light-lab" id={scene.id} aria-labelledby={`${id}-heading`} data-scroll-scene>
       <div className="wrap light-lab__layout">
         <div className="light-lab__intro">
           <h2 id={`${id}-heading`} tabIndex={-1}>{scene.title}</h2>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { publicUrl } from '../shared';
 import { SceneCanvas, Stage, clamp, useStage } from './Stage';
 import { densities, useReelData } from './data';
 import type { TimelineDay } from './data';
@@ -136,7 +137,8 @@ export function UrbanJourney() {
   const airDay = 13 + Math.round(finalProgress * 7);
   const timeline = useReelData<TimelineDay[]>('timelines.json');
   return <>
-    <section className="street-intro" aria-labelledby="street-intro-title">
+    <section className="street-intro" aria-labelledby="street-intro-title" data-scroll-scene>
+      <img className="street-intro-smoke" src={publicUrl('assets/optimized/smoke-passage.webp')} alt="" loading="lazy" decoding="async" />
       <div className="wrap street-intro-copy"><StreetIntroduction /></div>
     </section>
     <Stage refs={refs} id="urban-journey" label="Health and community impacts" className="cinematic-urban">

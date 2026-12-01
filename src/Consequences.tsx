@@ -43,7 +43,7 @@ export default function Consequences({ sources }: { sources: { id: string; url: 
   return (
     <>
       <UrbanJourney />
-      <section className="ground-air" id="ground-air" aria-labelledby="ground-air-title">
+      <section className="ground-air" id="ground-air" aria-labelledby="ground-air-title" data-scroll-scene>
         <div className="ground-air-frame">
           <img src={publicUrl('assets/optimized/smoke26-1800.webp')} width="1800" height="1012" alt="" loading="lazy" />
           <div className="wrap">
@@ -75,7 +75,7 @@ export default function Consequences({ sources }: { sources: { id: string; url: 
           </div>
         </div>
       </section>
-      <section className="story-ending" id="prepare" aria-labelledby="prepare-title">
+      <section className="story-ending" id="prepare" aria-labelledby="prepare-title" data-scroll-scene>
         <div className="wrap ending-fieldnotes">
           <header>
             <h2 id="prepare-title" tabIndex={-1}>Before the next smoky day</h2>

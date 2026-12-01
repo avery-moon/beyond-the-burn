@@ -1,12 +1,12 @@
 .light-lab {
   background: #252521;
   color: #fff2df;
-  padding-block: clamp(4.5rem, 9vw, 8rem);
+  padding-block: clamp(2.25rem, 4.5vw, 4rem);
 }
 
 .light-lab__layout {
   display: grid;
-  gap: clamp(1.75rem, 3.6vw, 3.25rem);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .light-lab__intro {

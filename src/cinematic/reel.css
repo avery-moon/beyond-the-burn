@@ -11,9 +11,24 @@
 .cinematic-urban { --cinematic-travel: 17; }
 
 .street-intro {
+  position: relative;
+  isolation: isolate;
   background: var(--navy);
   color: var(--paper);
   padding-block: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.street-intro-smoke {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 68%;
+  filter: grayscale(.85);
+  opacity: .38;
+  mask-image: radial-gradient(ellipse 65% 70% at 64% 55%, #000, transparent);
 }
 
 .street-intro-copy {

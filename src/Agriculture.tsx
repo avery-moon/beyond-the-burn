@@ -74,7 +74,7 @@ export default function Agriculture({ scenes, assets, sources }: Context) {
 
   return (
     <div className="agriculture">
-      <section id="canopy" aria-labelledby="canopy-title">
+      <section id="canopy" aria-labelledby="canopy-title" data-scroll-scene>
         <div className="wrap agriculture-intro">
           <h2 id="canopy-title" tabIndex={-1}>{canopy.title}</h2>
           <p>Solar panels collect light on one surface. In a cornfield, the top leaves shade the ones below. Change the light to see what reaches the lower leaves.</p>
@@ -106,7 +106,7 @@ export default function Agriculture({ scenes, assets, sources }: Context) {
         </div>
       </section>
 
-      <section className="wrap agriculture-reproduction" id="reproduction" aria-labelledby="reproduction-title">
+      <section className="wrap agriculture-reproduction" id="reproduction" aria-labelledby="reproduction-title" data-scroll-scene>
         {bee && (
           <figure className="agriculture-bee">
             <picture>

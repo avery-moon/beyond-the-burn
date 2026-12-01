@@ -50,7 +50,7 @@ export function Stage({ id, label, className, refs, children }: {
   refs: { section: RefObject<HTMLElement | null>; stage: RefObject<HTMLDivElement | null>; still: boolean };
   children: ReactNode;
 }) {
-  return <section id={id} className={`cinematic ${className}`} ref={refs.section} aria-label={label} data-scroll-scene={refs.still ? undefined : ''}>
+  return <section id={id} className={`cinematic ${className}`} ref={refs.section} aria-label={label} data-scroll-scene>
     <div className="cinematic-stage" ref={refs.stage}>
       {!refs.still && <SceneSkip />}
       {children}

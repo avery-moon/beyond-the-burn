@@ -44,7 +44,7 @@ export default function SmokePassage() {
   }, []);
 
   return (
-    <section className="smoke-passage" id="inside-haze" ref={section} aria-labelledby="passage-title">
+    <section className="smoke-passage" id="inside-haze" ref={section} aria-labelledby="passage-title" data-scroll-scene>
       <div className="smoke-passage-frame">
         <img className="smoke-passage-still" src={publicUrl('assets/optimized/smoke-passage.webp')} alt="" loading="lazy" decoding="async" />
         <canvas ref={canvas} className="smoke-passage-canvas" aria-hidden="true" />

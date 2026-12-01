@@ -64,4 +64,5 @@
 }
 @media (max-width: 500px) { .crop-profiles[data-paired="true"] { grid-template-columns: minmax(0, 1fr); } }
 
+@media (min-width: 761px) { .agriculture-bee { align-self: center; } }
 @media (min-width: 900px) { .agriculture-bee img { aspect-ratio: 4 / 4.3; } }

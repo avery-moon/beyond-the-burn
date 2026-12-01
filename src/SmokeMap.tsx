@@ -231,7 +231,7 @@ function SmokeMap({ scene }: { scene: Scene }) {
   else if (currentArchive) mapStatus = `${shapes.length} of ${day.featureCount ?? currentArchive.shapes.length} polygons shown`
 
   return (
-    <section className="smokemap" id={scene.id} aria-labelledby="smokemap-title">
+    <section className="smokemap" id={scene.id} aria-labelledby="smokemap-title" data-scroll-scene>
       <div className="wrap smokemap-wrap">
         <div className="smokemap-intro">
           <h2 id="smokemap-title" tabIndex={-1}>{scene.title}</h2>
