@@ -99,7 +99,7 @@
       "chapter": "light",
       "title": "From Ontario to Pennsylvania",
       "body": "On July 13, NOAA satellites picked up fires near the Ontario–Minnesota border. Smoke spread east into the Midwest and Northeast. NOAA analysts drew the visible extent of the plume each day.",
-      "caption": "NOAA HMS analyst-mapped smoke · UTC archive days. Light, medium and heavy describe the mapped plume. The polygons give no reading at breathing height.",
+      "caption": "NOAA HMS analyst-mapped smoke · UTC archive days. Light, medium, and heavy describe the mapped plume. The polygons give no reading at breathing height.",
       "claimIds": [
         "E02"
       ],
@@ -130,7 +130,7 @@
       "chapter": "light",
       "title": "What smoke does to sunlight",
       "body": "Smoke can block some of the sunlight you’d get under a clear sky and scatter some of it in new directions. Change the sky below to see where the light goes.",
-      "caption": "The amount of sunlight reaching the ground depends on smoke, sun angle and weather.",
+      "caption": "The amount of sunlight reaching the ground depends on smoke, sun angle, and weather.",
       "claimIds": [
         "E08"
       ],
@@ -154,7 +154,7 @@
       "id": "measurement",
       "chapter": "light",
       "title": "A morning at Penn State",
-      "body": "At the Penn State radiation station, two July mornings offered a close comparison. For similar sun angles and airport reports of clear skies, direct-beam irradiance was 31.9% lower on July 14 than on July 13. Diffuse horizontal irradiance more than doubled. The diffuse share went from 15.3% to 35.7%. Across July 14–20, average daily total horizontal sunlight was higher than in the early-July reference period. Clouds, humidity and smoke can all change these readings.",
+      "body": "At the Penn State radiation station, two July mornings offered a close comparison. For similar sun angles and airport reports of clear skies, direct-beam irradiance was 31.9% lower on July 14 than on July 13. Diffuse horizontal irradiance more than doubled. The diffuse share went from 15.3% to 35.7%. Across July 14–20, average daily total horizontal sunlight was higher than in the early-July reference period. Clouds, humidity, and smoke can all change these readings.",
       "caption": "SURFRAD, July 13–14 AM EDT. Same four sun-angle bins, 117 vs 116 selected minutes. The nearby airport supplied the sky reports.",
       "claimIds": [
         "A01",
@@ -208,8 +208,8 @@
     {
       "id": "canopy",
       "chapter": "light",
-      "title": "How smoke changes the light crops get",
-      "body": "Light that scatters can reach leaves shaded by the ones above. If smoke dims the whole field, the plants can still end up with less light to grow. In Ohio, corn, soybeans and wheat had their highest statewide yields in ten years in 2023, despite the haze. A smoky summer on its own tells us little about the harvest.",
+      "title": "How smoke changes the amount of light crops get",
+      "body": "Scattered light can reach leaves shaded by the ones above. When smoke dims the whole field, crops can still get less light overall. Ohio saw wildfire haze in 2023, a year when corn, soybeans, and wheat all recorded their highest statewide yields in a ten-year comparison.",
       "caption": "Illustration · a generic plant canopy. The Ohio analysis describes the 2023 growing season.",
       "claimIds": [
         "E07",
@@ -453,7 +453,7 @@
       "id": "who-bears-risk",
       "chapter": "air",
       "title": "Who can get to cleaner air?",
-      "body": "People working outside may have fewer chances to step away from smoky air. People with asthma or other heart and lung conditions can be more sensitive to it. Preparing for the next episode means deciding how to move work indoors, where people can find cleaner air and how to tell them those places are open.",
+      "body": "People working outside may have fewer chances to step away from smoky air. People with asthma or other heart and lung conditions can be more sensitive to it. Preparing for the next episode means deciding how to move work indoors, where people can find cleaner air, and how to tell them those places are open.",
       "caption": "Illustration · a generic city. Practical guidance from CDC and NIOSH.",
       "claimIds": [
         "H01"
@@ -480,7 +480,7 @@
       "id": "epilogue",
       "chapter": "end",
       "title": "Prepare beyond the fire line",
-      "body": "Forecast power demand and distributed solar together when smoke is in the outlook. In fields, record bloom and growth stages alongside light and exposure. Set smoke plans for outdoor work, keep cleaner-air spaces reachable and use emergency-visit surveillance to plan for surges. The same episode reaches each system on a different clock.",
+      "body": "Forecast power demand and distributed solar together when smoke is in the outlook. In fields, record bloom and growth stages alongside light and exposure. Set smoke plans for outdoor work, keep cleaner-air spaces reachable, and use emergency-visit surveillance to plan for surges. The same episode reaches each system on a different clock.",
       "caption": "Editorial preparedness priorities based on the documented cases and public guidance.",
       "claimIds": [
         "E02",

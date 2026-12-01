@@ -405,7 +405,7 @@
   .light-lab__step {
     align-items: center;
     display: flex;
-    min-block-size: 67svh;
+    min-block-size: 48svh;
     padding-block: 1.5rem;
   }
 

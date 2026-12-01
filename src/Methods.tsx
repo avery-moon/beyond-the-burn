@@ -163,7 +163,7 @@ export default function Methods() {
               <h3>Satellite archive</h3>
               <p>
                 NOAA analysts use satellite imagery to outline visible smoke and
-                classify it as light, medium or heavy. The continental timeline
+                classify it as light, medium, or heavy. The continental timeline
                 uses the V6 reel’s simplified daily NOAA outlines and Natural
                 Earth geography. Its dates follow UTC. The original daily
                 archive data and polygon time ranges remain in the project data.
@@ -186,7 +186,7 @@ export default function Methods() {
             <section id="light">
               <h3>Light through smoke</h3>
               <p>
-                The 3D passage, generated landscape and ray diagram are
+                The 3D passage, generated landscape, and ray diagram are
                 illustrations. The smoke volume in the passage is procedural.
                 Its apparent depth, colour, and density are design choices, with
                 no atmospheric measurements behind them. The diagram shows how
@@ -257,9 +257,9 @@ export default function Methods() {
                 operator.
               </p>
               <p>
-                The solar farm, houses, corn canopy and street are procedural
+                The solar farm, houses, corn canopy, and street are procedural
                 scenes from V6. They do not depict the named monitoring sites,
-                installations or neighbourhoods. Viewpoint, light, haze and the
+                installations or neighbourhoods. Viewpoint, light, haze, and the
                 corn geometry are illustrative and do not represent measured
                 conditions.
               </p>
@@ -330,9 +330,9 @@ export default function Methods() {
               <p>
                 These experiments do not establish a measured July 2026 crop or
                 pollination effect. A field study could record cultivar, bloom
-                and growth stage, then compare pollinator visits, fruit set and
+                and growth stage, then compare pollinator visits, fruit set, and
                 yield across farms and seasons. Pair those observations with
-                light above and within the canopy, local PM₂.₅ and weather. To
+                light above and within the canopy, local PM₂.₅, and weather. To
                 isolate the role of smoke, researchers would need comparison
                 fields and records of other stresses such as heat and water
                 availability.

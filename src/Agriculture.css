@@ -20,14 +20,23 @@
 .agriculture p { max-width: 59ch; }
 .agriculture-bee figcaption { color: var(--field-muted); font-size: var(--reference-size); padding-top: .55rem; }
 .agriculture-panel { display: block; text-align: center; padding-block: clamp(1.5rem, 4vw, 3rem); }
-.agriculture-panel p { margin-inline: auto; text-wrap: pretty; }
+.agriculture-panel p { margin-inline: auto; max-width: 56ch; font-size: clamp(1.1rem, 1.4vw, 1.35rem); text-wrap: pretty; }
 .agriculture-panel a, .agriculture-crop > a { display: inline-block; margin-top: .75rem; }
 .agriculture-reproduction { align-items: start; border-top: 1px solid #a6ba96; padding-top: clamp(2rem, 6vw, 5rem); }
 
 .agriculture-bee img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
 .agriculture-crop h2 { text-align: center; font-size: clamp(2.55rem, 5.35vw, 5.1rem); margin-bottom: 1rem; }
-.agriculture-crop label { display: block; margin-top: 1.5rem; margin-bottom: .35rem; font-weight: 650; }
-.agriculture-crop select { width: min(100%, 24rem); padding: .65rem .8rem; color: #18251c; background: #f0efdc; }
+.crop-comparison { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .7rem; }
+.crop-comparison button {
+  padding: .45rem 0;
+  border: 0;
+  color: var(--field-muted);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.crop-comparison label { margin-inline-end: .5rem; font-size: .875rem; }
+.crop-comparison select { max-width: 100%; padding: .45rem .55rem; color: #18251c; background: #f0efdc; }
 .crop-profile { margin-block: .9rem 1rem; }
 .crop-profile dl { margin: 0; }
 .crop-profile dl > div { padding-block: .65rem; border-bottom: 1px solid #82937765; }

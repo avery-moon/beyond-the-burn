@@ -42,6 +42,6 @@
 }
 .smoke-passage h2 + p { max-width: 35ch; margin-top: 1.1rem; font-size: clamp(1.05rem, 2vw, 1.35rem); }
 @media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
-  .smoke-passage { min-height: 137svh; }
+  .smoke-passage { min-height: 180svh; }
   .smoke-passage-frame { position: sticky; top: 0; min-height: 100svh; }
 }

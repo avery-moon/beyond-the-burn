@@ -60,7 +60,7 @@ export default function Consequences({ sources }: { sources: { id: string; url: 
                 <button key={item.id} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>{item.place}</button>
               ))}
             </fieldset>
-            <p>The monitors in Minnesota, Ohio and Pennsylvania measured tiny particles in the air. New York reported an air-quality index (AQI) to show how unhealthy the air was. <a href="?view=methods#ground-reports">How to read these numbers</a></p>
+            <p>The monitors in Minnesota, Ohio, and Pennsylvania measured tiny particles in the air. New York reported an air-quality index (AQI) to show how unhealthy the air was. <a href="?view=methods#ground-reports">How to read these numbers</a></p>
           </div>
           <div aria-live="polite" className="ground-air-report">
             <div key={report.id} className="evidence-reveal">
@@ -78,14 +78,14 @@ export default function Consequences({ sources }: { sources: { id: string; url: 
       <section className="story-ending" id="prepare" aria-labelledby="prepare-title">
         <div className="wrap ending-fieldnotes">
           <header>
-            <h2 id="prepare-title" tabIndex={-1}>Before the next smoke day</h2>
-            <p>A smoky sky can change the light over a solar farm or a field. For decisions about work or play outdoors, the reading to check is the air near you.</p>
+            <h2 id="prepare-title" tabIndex={-1}>Before the next smoky day</h2>
+            <p>Wildfire smoke can travel far from the fire. Check your local air quality before you make plans to work, exercise, or spend time outdoors.</p>
             <a href="?view=methods">Read the methodology</a>
           </header>
           <div className="ending-actions">
             <section>
               <h3>Check the air where you live</h3>
-              <p>Bookmark the AirNow map, sign up for local alerts and choose a place with cleaner air before smoke arrives.</p>
+              <p>Bookmark the AirNow map, sign up for local alerts, and choose a place with cleaner air before smoke arrives.</p>
               <a href="https://fire.airnow.gov/">Open the Fire and Smoke Map</a>
               <a href="https://www.epa.gov/wildfires/how-create-cleaner-air-room-home">Set up a cleaner-air room</a>
             </section>
@@ -95,7 +95,7 @@ export default function Consequences({ sources }: { sources: { id: string; url: 
             </section>
             <section>
               <h3>Follow crops from bloom to harvest</h3>
-              <p>Growers and local extension teams can record what’s flowering when smoke arrives. Measure the light at the leaves, count bee visits and track how much fruit develops. Repeat that work across farms and seasons to see which crops are most affected.</p>
+              <p>Growers and local extension teams can record what’s flowering when smoke arrives. Measure the light at the leaves, count bee visits, and track how much produce develops. Repeat that work across farms and seasons to see which crops are most affected.</p>
               <a href="?view=methods#crop-explorer">See the crop research questions</a>
             </section>
           </div>

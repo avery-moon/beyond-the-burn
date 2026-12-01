@@ -46,6 +46,7 @@ export default function Agriculture({ scenes, assets, sources }: Context) {
   const [crops, setCrops] = useState<Crop[]>([]);
   const [cropId, setCropId] = useState('corn');
   const [comparisonId, setComparisonId] = useState('');
+  const [comparisonOpen, setComparisonOpen] = useState(false);
   const [failed, setFailed] = useState(false);
   const crop = crops.find((item) => item.id === cropId);
   const pairedCrop = crops.find((item) => item.id === comparisonId && item.id !== cropId);
@@ -123,14 +124,25 @@ export default function Agriculture({ scenes, assets, sources }: Context) {
               <fieldset id="crop-profile" className="crop-picker">
                 <legend>Choose a crop</legend>
                 {crops.map((item) => (
-                  <button type="button" key={item.id} aria-pressed={item.id === cropId} onClick={() => setCropId(item.id)}>{item.name}</button>
+                  <button type="button" key={item.id} aria-pressed={item.id === cropId} onClick={() => {
+                    setCropId(item.id);
+                    if (item.id === comparisonId) setComparisonId('');
+                  }}>{item.name}</button>
                 ))}
               </fieldset>
-              <label htmlFor="crop-compare">Compare with another crop</label>
-              <select id="crop-compare" value={pairedCrop?.id ?? ''} onChange={(event) => setComparisonId(event.currentTarget.value)}>
-                <option value="">One crop at a time</option>
-                {crops.filter((item) => item.id !== cropId).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-              </select>
+              <div className="crop-comparison">
+                <button type="button" aria-expanded={comparisonOpen} aria-controls="crop-comparison-options" onClick={() => {
+                  setComparisonOpen(!comparisonOpen);
+                  if (comparisonOpen) setComparisonId('');
+                }}>{comparisonOpen ? 'Show one crop' : 'Compare with another crop'}</button>
+                <div id="crop-comparison-options" hidden={!comparisonOpen}>
+                  <label htmlFor="crop-compare">Second crop</label>
+                  <select id="crop-compare" value={pairedCrop?.id ?? ''} onChange={(event) => setComparisonId(event.currentTarget.value)}>
+                    <option value="" disabled>Choose a crop</option>
+                    {crops.filter((item) => item.id !== cropId).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+                  </select>
+                </div>
+              </div>
             </>
           ) : <p role="status">{failed ? 'The crop profiles could not load.' : 'Loading crop profiles…'}</p>}
           {crop && (

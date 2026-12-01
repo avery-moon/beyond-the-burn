@@ -125,7 +125,7 @@ export function startSmokePassage(section: HTMLElement, canvas: HTMLCanvasElemen
     },
     onComplete: draw,
     onReverseComplete: draw,
-    scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: .3, onScrubComplete: draw },
+    scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: .55, onScrubComplete: draw },
   });
 
   return () => {
