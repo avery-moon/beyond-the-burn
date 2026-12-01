@@ -1,0 +1,176 @@
+.cinematic {
+  position: relative;
+  min-height: calc((1 + var(--cinematic-travel)) * 100svh);
+  background: var(--navy);
+  color: var(--paper);
+}
+
+.cinematic-map { --cinematic-travel: 6; }
+.cinematic-solar { --cinematic-travel: 6; }
+.cinematic-canopy { --cinematic-travel: 3.2; }
+.cinematic-descent { --cinematic-travel: 3; }
+.cinematic-urban { --cinematic-travel: 13; }
+
+.cinematic-stage {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.cinematic-art,
+.cinematic-dissolve {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+}
+
+.cinematic-art img,
+.cinematic-art canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cinematic-map-art { background: #17333f; }
+.cinematic-dissolve { background: #dbbd98; z-index: -2; }
+.cinematic-city-dissolve { background: #e3b890; }
+
+.cinematic-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, #080e15 1%, #080e15b5 22%, transparent 55%),
+    linear-gradient(90deg, #080e15eb 0%, #080e15c9 22%, #080e1520 51%, transparent 75%);
+}
+
+.cinematic-urban .cinematic-stage:has(.cinematic-copy-right)::before {
+  background:
+    linear-gradient(0deg, #080e15 1%, #080e15b5 22%, transparent 55%),
+    linear-gradient(270deg, #080e15eb 0%, #080e15c9 22%, #080e1520 51%, transparent 75%);
+}
+
+.cinematic-copy {
+  grid-row: 1;
+  align-self: center;
+  width: min(39rem, 42%);
+  min-width: 16rem;
+  margin: 0 max(1.4rem, calc((100% - 1260px) / 2));
+  padding: 2rem 0;
+  text-wrap: pretty;
+}
+
+.cinematic-copy-right { justify-self: end; }
+.cinematic-copy :is(h2,h3), .cinematic-static-findings h3 {
+  font: 400 clamp(2rem, 4.5vw, 4.75rem)/.99 var(--serif);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.cinematic-copy p:not(.cinematic-place) { margin-top: 1rem; max-width: 42ch; }
+.cinematic-place { color: var(--smoke); margin-bottom: .45rem; font-size: .875rem; }
+.cinematic-copy a { display: inline-block; margin-top: .75rem; }
+
+.cinematic-controls {
+  grid-row: 2;
+  width: min(100% - 2.8rem, 1260px);
+  justify-self: center;
+  padding: .7rem 0 1rem;
+  margin-bottom: .5rem;
+  border-top: 1px solid #f4efe58c;
+  color: var(--paper);
+  text-shadow: 0 1px 5px var(--navy);
+}
+
+.cinematic-controls-header,
+.cinematic-control-links,
+.cinematic-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem 1.1rem;
+}
+.cinematic-controls-header { justify-content: space-between; font-size: .875rem; }
+.cinematic-controls-header label { color: var(--smoke); font-weight: 650; }
+.cinematic-controls-header small { color: var(--paper); }
+
+.cinematic-controls input[type='range'] {
+  width: 100%;
+  height: 30px;
+  cursor: pointer;
+  accent-color: var(--smoke);
+  margin: 0;
+}
+
+.cinematic-controls button {
+  min-height: 36px;
+  color: inherit;
+  background: #080e15b8;
+  border: 1px solid #f4efe58c;
+  padding: .25rem .65rem;
+  font-size: .875rem;
+}
+.cinematic-controls button[aria-pressed='true'] { background: var(--paper); color: var(--ink); }
+.cinematic-controls button:focus-visible, .cinematic-controls input:focus-visible { outline-color: var(--smoke); }
+.cinematic-legend { padding: 0; margin: 0; list-style: none; font-size: .8rem; }
+.cinematic-legend li { display: flex; align-items: center; gap: .3rem; }
+.cinematic-legend i { inline-size: .55rem; block-size: .55rem; border-radius: 50%; }
+.cinematic-plot { display: block; width: 100%; height: clamp(35px, 8svh, 72px); color: var(--smoke); }
+.cinematic-resume { margin-top: .2rem; }
+.cinematic-static-findings { display: none; }
+
+.canopy-observations {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,.8fr);
+  gap: .8rem 2rem;
+  background: #080e15bc;
+  padding: .8rem 1rem 1rem;
+}
+.canopy-observations fieldset { padding: 0; margin: 0; border: 0; }
+.canopy-observations legend { font-size: .875rem; margin-bottom: .35rem; padding: 0; }
+.canopy-observations button { margin: 0 .35rem .3rem 0; }
+.canopy-observations p { font-size: .875rem; }
+.cinematic-dim .cinematic-art { filter: brightness(.54) saturate(.8); }
+.cinematic-canopy .cinematic-stage::before { background: linear-gradient(0deg,#080e15,transparent 38%); }
+
+@media (max-width: 760px) {
+  .cinematic-stage::before,
+  .cinematic-urban .cinematic-stage:has(.cinematic-copy-right)::before {
+    background: linear-gradient(0deg, #080e15 2%, #080e15eb 25%, #080e159c 55%, transparent 85%);
+  }
+  .cinematic-copy {
+    align-self: end;
+    width: auto;
+    min-width: 0;
+    margin-inline: 1.1rem;
+    padding-block: 1.25rem;
+  }
+  .cinematic-copy-right { text-align: right; }
+  .cinematic-copy :is(h2,h3) { font-size: clamp(1.85rem, 8vw, 3rem); }
+  .cinematic-copy p:not(.cinematic-place) { font-size: .94rem; margin-top: .5rem; }
+  .cinematic-controls { width: calc(100% - 2.2rem); }
+  .cinematic-control-links { gap: .3rem .55rem; }
+  .cinematic-legend { gap: .4rem; }
+  .canopy-observations { grid-template-columns: minmax(0, 1fr); padding: .6rem; }
+  .cinematic-map-art { bottom: 33%; }
+}
+
+@media (prefers-reduced-motion: reduce), (max-height: 590px) {
+  .cinematic { min-height: 0; }
+  .cinematic-stage { position: relative; min-height: clamp(25rem, 80svh, 42rem); }
+  .cinematic-urban .cinematic-stage { display: block; }
+  .cinematic-urban .cinematic-art { position: relative; min-height: clamp(15rem, 42svh, 32rem); }
+  .cinematic-urban .cinematic-stage::before { background: none; }
+  .cinematic-static-findings { display: grid; width: min(100% - 2.2rem, 56rem); margin-inline: auto; padding-block: 1.3rem; }
+  .cinematic-static-findings section { padding-block: 1.15rem; border-bottom: 1px solid #f4efe55c; }
+  .cinematic-static-findings h3 { font-size: clamp(1.6rem, 4vw, 2.7rem); }
+  .cinematic-static-findings p:not(.cinematic-place) { margin-top: .5rem; }
+  .cinematic-static-findings .cinematic-controls { width: 100%; border-top: 0; }
+}

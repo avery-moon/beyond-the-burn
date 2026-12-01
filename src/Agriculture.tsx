@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Scene } from './shared';
 import { publicUrl } from './shared';
+import { CanopySequence } from './cinematic/Sequences';
 import './Agriculture.css';
 
 interface Crop {
@@ -75,33 +76,31 @@ export default function Agriculture({ scenes, assets, sources }: Context) {
       <section id="canopy" aria-labelledby="canopy-title">
         <div className="wrap agriculture-intro">
           <h2 id="canopy-title" tabIndex={-1}>{canopy.title}</h2>
-          <p>The top leaves of a corn plant shade the ones below. Change the light to see what reaches those lower leaves.</p>
+          <p>Solar panels collect light on one surface. In a cornfield, the top leaves shade the ones below. Change the light to see what reaches the lower leaves.</p>
         </div>
-        <figure className="canopy-figure" data-light={light.id}>
-          <div className="canopy-image" data-leaf={leaf}>
-            <img src={publicUrl('assets/optimized/crop-canopy.webp')} alt="Illustration of a dense corn canopy, from leaves near the top to stalks and shade below." loading="lazy" width="1672" height="941" />
-            <div className="canopy-observation" aria-hidden="true" />
-            <div className="canopy-hotspots" role="group" aria-label="Inspect a canopy layer">
-              <button type="button" className="canopy-label canopy-label-top" aria-pressed={leaf === 'upper'} onClick={() => setLeaf('upper')}>Upper leaves</button>
-              <button type="button" className="canopy-label canopy-label-bottom" aria-pressed={leaf === 'lower'} onClick={() => setLeaf('lower')}>Lower leaves</button>
-            </div>
-            <div className="canopy-image-reading" aria-live="polite"><strong>{leaf === 'upper' ? 'Upper leaves' : 'Lower leaves'}</strong><p>{leafReadings[light.id][leaf]}</p></div>
-          </div>
-          <figcaption className="wrap canopy-caption">Illustration of where light reaches the leaves.</figcaption>
-        </figure>
-        <div className="wrap agriculture-panel">
+        <CanopySequence light={light.id}>
           <div>
-            <fieldset className="canopy-choices">
+            <fieldset>
               <legend>Compare light at the leaves</legend>
-              {lightStates.map((entry) => (
+              {lightStates.map(entry => (
                 <button key={entry.id} type="button" aria-pressed={light.id === entry.id} onClick={() => setLight(entry)}>{entry.name}</button>
               ))}
             </fieldset>
-            <p className="canopy-reading" role="status">{light.text}</p>
+            <p role="status">{light.text}</p>
           </div>
           <div>
+            <fieldset>
+              <legend>Choose a leaf layer</legend>
+              <button type="button" aria-pressed={leaf === 'upper'} onClick={() => setLeaf('upper')}>Upper leaves</button>
+              <button type="button" aria-pressed={leaf === 'lower'} onClick={() => setLeaf('lower')}>Lower leaves</button>
+            </fieldset>
+            <p role="status">{leafReadings[light.id][leaf]}</p>
+          </div>
+        </CanopySequence>
+        <div className="wrap agriculture-panel">
+          <div>
             <p>{canopy.body}</p>
-            <a href="?view=methods#canopy">Canopy evidence and methods</a>
+            <a className="reference-text" href="?view=methods#canopy">Canopy evidence and methods</a>
           </div>
         </div>
       </section>
@@ -152,7 +151,7 @@ export default function Agriculture({ scenes, assets, sources }: Context) {
               ))}
             </div>
           )}
-          <a href="?view=methods#crop-explorer">Pollination evidence and methods</a>
+          <a className="reference-text" href="?view=methods#crop-explorer">Pollination evidence and methods</a>
         </div>
       </section>
     </div>

@@ -18,64 +18,11 @@
 }
 .agriculture h2 { font: 400 clamp(2.6rem, 6.7vw, 6.1rem)/.94 var(--serif); letter-spacing: -.059em; text-wrap: balance; }
 .agriculture p { max-width: 59ch; }
-.canopy-image {
-  display: grid;
-  position: relative;
-  min-height: min(430px, 54vw);
-  background: #293c24;
-  isolation: isolate;
-}
-.canopy-image img {
-  grid-area: 1 / 1;
-  width: 100%;
-  height: clamp(300px, 65svh, 730px);
-  object-fit: cover;
-  object-position: center;
-  transition: filter .45s ease;
-}
-.canopy-image::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(170deg, #edd48827 1%, transparent 28%, #081a0ed0 83%);
-  opacity: .88;
-  pointer-events: none;
-  transition: opacity .45s ease;
-}
-.canopy-figure[data-light="scattered"] img { filter: brightness(.94) contrast(.83) saturate(.88); }
-.canopy-figure[data-light="scattered"] .canopy-image::after { opacity: .25; }
-.canopy-figure[data-light="dim"] img { filter: brightness(.43) saturate(.68); }
-.canopy-label {
-  position: absolute;
-  z-index: 1;
-  left: max(1.125rem, calc((100vw - 1260px) / 2));
-  padding: .35rem .65rem;
-  color: #fff8e5;
-  background: #17271eee;
-  border-left: 2px solid #d9dbab;
-  font-size: .875rem;
-}
-.canopy-label-top { top: 19%; }
-.canopy-label-bottom { bottom: 18%; }
-.canopy-caption, .agriculture-bee figcaption { color: var(--field-muted); font-size: var(--reference-size); padding-top: .55rem; }
-.agriculture-panel { grid-template-columns: 1fr 1fr; padding-block: clamp(1.5rem, 5vw, 4rem); }
-.canopy-choices { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .65rem; border: 0; padding: 0; }
-.canopy-choices legend { padding: 0; margin-bottom: .6rem; font-weight: 650; }
-.canopy-choices button {
-  padding: .52rem .75rem;
-  border: 1px solid #829377;
-  color: inherit;
-  background: transparent;
-}
-.canopy-choices button[aria-pressed="true"] { color: #18251c; background: #dbe1bb; }
-.canopy-reading { color: var(--field-muted); }
+.agriculture-bee figcaption { color: var(--field-muted); font-size: var(--reference-size); padding-top: .55rem; }
+.agriculture-panel { display: block; padding-block: clamp(1.5rem, 5vw, 4rem); }
 .agriculture-panel a, .agriculture-crop > a { display: inline-block; margin-top: .75rem; }
-.agriculture-reproduction {
-  align-items: start;
-  grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
-  border-top: 1px solid #829377;
-  padding-top: clamp(2rem, 5vw, 4rem);
-}
+.agriculture-reproduction { align-items: start; border-top: 1px solid #a6ba96; padding-top: clamp(2rem, 6vw, 5rem); }
+
 .agriculture-bee img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
 .agriculture-crop h2 { text-align: center; font-size: clamp(2.55rem, 5.35vw, 5.1rem); margin-bottom: 1rem; }
 .agriculture-crop label { display: block; margin-top: 1.5rem; margin-bottom: .35rem; font-weight: 650; }
@@ -90,32 +37,9 @@
 .agriculture-sources { padding-left: 1.25rem; font-size: var(--reference-size); overflow-wrap: anywhere; }
 @media (max-width: 720px) {
   .agriculture-intro, .agriculture-panel, .agriculture-reproduction { grid-template-columns: minmax(0, 1fr); }
-  .canopy-image img { height: clamp(285px, 65vw, 385px); }
 }
 
 .agriculture-intro, .agriculture-panel, .agriculture-reproduction { width: min(100% - 72px, 1460px); }
-.canopy-image { --leaf-position: 74%; }
-.canopy-image[data-leaf="upper"] { --leaf-position: 26%; }
-.canopy-observation {
-  position: absolute;
-  z-index: 1;
-  top: var(--leaf-position);
-  left: 48%;
-  width: 55%;
-  height: 50%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse, #edeb9c30, transparent 69%);
-  transition: top .55s cubic-bezier(.25,.75,.2,1);
-  pointer-events: none;
-}
-.canopy-label { z-index: 2; min-height: 2.75rem; font-weight: 650; border: 1px solid #adb99b; }
-.canopy-label[aria-pressed="true"] { color: #17271e; background: #e7ebcf; border-color: #e7ebcf; }
-.canopy-image-reading {
-  position: absolute; z-index: 2; bottom: 7%; right: max(1rem, calc((100vw - 1460px) / 2));
-  width: min(calc(100% - 2rem), 21rem); padding: 1rem 1.2rem;
-  background: #17271ef2; color: #f0efdb; border-top: 1px solid #a6ba96;
-}
-.canopy-image-reading p { margin-top: .35rem; }
 .agriculture-reproduction { grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: 2.2rem clamp(2rem, 4.5vw, 5rem); }
 .crop-picker { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; border: 0; margin: 1.4rem 0 0; }
 .crop-picker legend { font-weight: 650; padding: 0; margin-bottom: .7rem; }
@@ -127,8 +51,6 @@
 .crop-profile h3 { font: 400 clamp(1.9rem, 3.7vw, 3.4rem)/1 var(--serif); letter-spacing: -.035em; }
 @media (max-width: 760px) {
   .agriculture-intro, .agriculture-panel, .agriculture-reproduction { width: calc(100% - 36px); grid-template-columns: minmax(0, 1fr); }
-  .canopy-image-reading { position: relative; inset: auto; width: 100%; grid-row: 2; }
-  .canopy-label-bottom { bottom: auto; top: 49%; }
 }
 @media (max-width: 500px) { .crop-profiles[data-paired="true"] { grid-template-columns: minmax(0, 1fr); } }
 

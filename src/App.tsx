@@ -2,12 +2,13 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import type { ComponentType, ReactEventHandler } from 'react';
 import { jumpToScene, publicUrl } from './shared';
 import type { Scene } from './shared';
-import SmokeMap from './SmokeMap';
+import ContinentalMap from './cinematic/ContinentalMap';
+import { SolarSequence } from './cinematic/Sequences';
 import LightLab from './LightLab';
 import Measurement from './Measurement';
 import SmokePassage from './SmokePassage';
 import Agriculture from './Agriculture';
-import Consequences, { SolarNote } from './Consequences';
+import Consequences from './Consequences';
 import Methods from './Methods';
 import Storyboard from './Storyboard';
 
@@ -42,7 +43,7 @@ interface StoryData {
 }
 
 const sceneComponents: Record<string, ComponentType<{ scene: Scene }>> = {
-  'follow-smoke': SmokeMap,
+  'follow-smoke': ContinentalMap,
   'light-lab': LightLab,
   measurement: Measurement,
 };
@@ -320,7 +321,7 @@ function Documentary() {
             ? <Fragment key={id}><SmokePassage /><Component scene={scene} /></Fragment>
             : <Component scene={scene} key={id} />;
         })}
-        <SolarNote sources={story.sources} />
+        <SolarSequence />
         <Agriculture scenes={scenes} assets={story.assets} sources={story.sources} />
         <Consequences sources={story.sources} />
       </main>

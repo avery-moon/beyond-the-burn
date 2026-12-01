@@ -9,7 +9,7 @@
   --navy: #080e15;
   --smoke: #e3b890;
   --header-height: 0px;
-  --reference-size: .6875rem;
+  --reference-size: .6667rem;
   font: 16px/1.6 var(--sans);
   color: var(--ink);
   background: var(--navy);
@@ -162,3 +162,5 @@ img { display: block; max-width: 100%; }
   .opening-copy { padding-bottom: clamp(3.4rem, 10svh, 8rem); }
   .opening-art picture { right: 0; width: min(91vw, 130svh); }
 }
+
+.methods article :is(a) { font-size: var(--reference-size); }

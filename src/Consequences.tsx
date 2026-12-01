@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { publicUrl } from './shared';
+import { AtmosphericDescent, UrbanJourney } from './cinematic/Sequences';
 import './Consequences.css';
 
 const reports = [
@@ -35,33 +36,20 @@ const reports = [
   },
 ] as const;
 
-export function SolarNote({ sources }: { sources: { id: string; url: string }[] }) {
-  const source = sources.find((item) => item.id === 'E04-0');
-  return (
-    <aside className="solar-note">
-      <div className="wrap solar-note-layout">
-        <h2>Less sun on the grid</h2>
-        <div>
-          <p>ISO New England estimated that wildfire smoke cut solar output by up to about half at times on July 15 and 16. However, the grid kept running reliably.</p>
-          {source && <a className="reference-text" href={source.url}>ISO New England’s summer review</a>}
-        </div>
-      </div>
-    </aside>
-  );
-}
-
 export default function Consequences({ sources }: { sources: { id: string; url: string; title: string }[] }) {
   const [selected, setSelected] = useState(0);
   const report = reports[selected];
   const source = sources.find((item) => item.id === report.source);
   return (
     <>
+      <AtmosphericDescent />
+      <UrbanJourney />
       <section className="ground-air" id="ground-air" aria-labelledby="ground-air-title">
         <div className="ground-air-frame">
           <img src={publicUrl('assets/optimized/smoke26-1800.webp')} width="1800" height="1012" alt="" loading="lazy" />
           <div className="wrap">
-            <h2 id="ground-air-title" tabIndex={-1}>What happens when smoke reaches the air people breathe?</h2>
-            <p>Smoke can dim the sun while it’s still high overhead. To know what people are breathing, check a monitor near the ground.</p>
+            <h2 id="ground-air-title" tabIndex={-1}>What ground monitors recorded</h2>
+            <p>The monitors captured different peaks from Minnesota to New York as smoke moved east.</p>
             <p className="ground-air-credit">July 14 satellite image · Lauren Dauphin / NASA Earth Observatory / NOAA-21 VIIRS</p>
           </div>
         </div>
@@ -82,8 +70,8 @@ export default function Consequences({ sources }: { sources: { id: string; url: 
               <h3>{report.unit}</h3>
               <p>{report.body}</p>
               {source
-                ? <a href={source.url}>{source.title.split(' | ')[0]} report</a>
-                : <a href="?view=methods#ground-reports">AirNow analysis and limitations</a>}
+                ? <a className="reference-text" href={source.url}>{source.title.split(' | ')[0]} report</a>
+                : <a className="reference-text" href="?view=methods#ground-reports">AirNow analysis and limitations</a>}
             </div>
           </div>
         </div>
