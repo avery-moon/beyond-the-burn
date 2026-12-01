@@ -95,7 +95,9 @@ function Opening({ scene, story, earth }: { scene: Scene; story: StoryDocument; 
           </p>
         </div>
       </div>
-      <p className="wrap opening-body">{scene.body}</p>
+      <div className="opening-deck">
+        <p className="wrap opening-body">{scene.body}</p>
+      </div>
     </section>
   );
 }
