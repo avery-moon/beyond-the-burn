@@ -10,6 +10,22 @@
 .cinematic-canopy { --cinematic-travel: 3.2; }
 .cinematic-urban { --cinematic-travel: 17; }
 
+.street-intro {
+  background: var(--navy);
+  color: var(--paper);
+  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.street-intro-copy {
+  display: grid;
+  gap: 1rem clamp(1.5rem, 6vw, 5rem);
+  align-items: center;
+}
+.street-intro-copy p { max-width: 47ch; }
+@media (min-width: 760px) {
+  .street-intro-copy { grid-template-columns: 1.1fr 1fr; }
+}
+
 .cinematic-stage {
   position: sticky;
   top: 0;
@@ -65,7 +81,7 @@
 }
 
 .cinematic-copy-right { justify-self: end; }
-.cinematic-copy :is(h2,h3), .cinematic-static-findings :is(h2,h3) {
+.cinematic-copy :is(h2,h3), .cinematic-static-findings h3, .street-intro h2 {
   font: 400 clamp(2rem, 4.5vw, 4.75rem)/.99 var(--serif);
   letter-spacing: -.045em;
   text-wrap: balance;

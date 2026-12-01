@@ -118,12 +118,11 @@ function AirTimeline({ autoDay, still, data, failed }: {
   </>;
 }
 
-const streetStart = .10;
 const finalStart = .78;
 
 function StreetIntroduction() {
   return <>
-    <h2>When smoke reaches the ground</h2>
+    <h2 id="street-intro-title">When smoke reaches the ground</h2>
     <p>Penn State recorded changes in sunlight while smoke hung overhead. A separate ground monitor showed when fine particles rose in nearby State College.</p>
   </>;
 }
@@ -131,26 +130,27 @@ function StreetIntroduction() {
 export function UrbanJourney() {
   const refs = useStage();
   const progress = refs.progress;
-  const intro = progress < streetStart;
-  const storyProgress = clamp((progress - streetStart) / (1 - streetStart));
   const finalProgress = clamp((progress - finalStart) / (1 - finalStart));
-  const beat = progress >= finalStart ? 5 : Math.min(4, Math.floor((progress - streetStart) / (finalStart - streetStart) * 5));
+  const beat = progress >= finalStart ? 5 : Math.floor(progress / finalStart * 5);
   const final = beat === 5;
   const airDay = 13 + Math.round(finalProgress * 7);
-  const camera = storyProgress < .2 ? storyProgress * .9 : clamp(.18 + (storyProgress - .2) * 1.02);
   const timeline = useReelData<TimelineDay[]>('timelines.json');
-  return <Stage refs={refs} id="urban-journey" label="Health and community impacts" className="cinematic-urban">
-    <SceneCanvas kind="city" progress={refs.still ? .4 : camera} haze={.48} still={intro || refs.still}
-      fallback="assets/optimized/illustrations/city.svg" />
-    {refs.still ? <div className="cinematic-static-findings">
-      <header><StreetIntroduction /></header>
-      {urbanFindings.map(item => <section key={item.title}><FindingCopy finding={item} /></section>)}
-      <div className="cinematic-controls"><AirTimeline autoDay={16} still {...timeline} /></div>
-    </div> : <>
-      <div className={`cinematic-copy ${!intro && beat % 2 ? 'cinematic-copy-right' : ''}`} data-urban-beat={intro ? 'intro' : beat}>
-        {intro ? <StreetIntroduction /> : <FindingCopy finding={urbanFindings[beat]} />}
-      </div>
-      {final && <div className="cinematic-controls"><AirTimeline autoDay={airDay} still={false} {...timeline} /></div>}
-    </>}
-  </Stage>;
+  return <>
+    <section className="street-intro" aria-labelledby="street-intro-title">
+      <div className="wrap street-intro-copy"><StreetIntroduction /></div>
+    </section>
+    <Stage refs={refs} id="urban-journey" label="Health and community impacts" className="cinematic-urban">
+      <SceneCanvas kind="city" progress={refs.still ? .4 : progress} haze={.48} still={refs.still}
+        fallback="assets/optimized/illustrations/city.svg" />
+      {refs.still ? <div className="cinematic-static-findings">
+        {urbanFindings.map(item => <section key={item.title}><FindingCopy finding={item} /></section>)}
+        <div className="cinematic-controls"><AirTimeline autoDay={16} still {...timeline} /></div>
+      </div> : <>
+        <div className={`cinematic-copy ${beat % 2 ? 'cinematic-copy-right' : ''}`} data-urban-beat={beat}>
+          <FindingCopy finding={urbanFindings[beat]} />
+        </div>
+        {final && <div className="cinematic-controls"><AirTimeline autoDay={airDay} still={false} {...timeline} /></div>}
+      </>}
+    </Stage>
+  </>;
 }

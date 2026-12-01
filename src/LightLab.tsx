@@ -1,5 +1,4 @@
-import SceneSkip from './SceneSkip'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useId, useState } from 'react'
 import { publicUrl, type Scene } from './shared'
 import './LightLab.css'
 
@@ -33,7 +32,6 @@ const directRays = [lowerRay, mainRay, upperRay]
 const diffuseRays = [diffuseLeft, diffuseRight, diffuseCenter]
 const absorbedRays = [absorbedCenter, absorbedLeft, absorbedRight]
 
-const storyLayout = '(min-width: 61rem) and (min-height: 43rem) and (prefers-reduced-motion: no-preference)'
 
 const skyPresets: SkyPreset[] = [
   {
@@ -165,54 +163,11 @@ function LightPaths({ sky, showPaths }: { sky: SkyPreset; showPaths: boolean }) 
 
 export default function LightLab({ scene }: { scene: Scene }) {
   const [showPaths, setShowPaths] = useState(true)
-  const [selectedSky, setSelectedSky] = useState<SkyPreset | null>(null)
-  const [storyIndex, setStoryIndex] = useState(0)
-  const [canFollowStory, setCanFollowStory] = useState(false)
-  const steps = useRef<HTMLOListElement>(null)
+  const [sky, setSky] = useState(skyPresets[0])
   const id = useId()
-  const sky = selectedSky ?? skyPresets[canFollowStory ? storyIndex : 0]
-
-  useEffect(() => {
-    const media = window.matchMedia(storyLayout)
-    let frame = 0
-
-    function readStoryPosition() {
-      frame = 0
-      if (!media.matches || !steps.current) return
-
-      const cue = window.innerHeight * 0.57
-      let index = 0
-      Array.from(steps.current.children).forEach((step, stepIndex) => {
-        const rect = step.getBoundingClientRect()
-        if (rect.top + rect.height / 2 <= cue) index = stepIndex
-      })
-      setStoryIndex(index)
-    }
-
-    function scheduleRead() {
-      if (media.matches && !frame) frame = window.requestAnimationFrame(readStoryPosition)
-    }
-
-    function updateLayout() {
-      setCanFollowStory(media.matches)
-      scheduleRead()
-    }
-
-    updateLayout()
-    media.addEventListener('change', updateLayout)
-    window.addEventListener('scroll', scheduleRead, { passive: true })
-    window.addEventListener('resize', scheduleRead)
-    return () => {
-      media.removeEventListener('change', updateLayout)
-      window.removeEventListener('scroll', scheduleRead)
-      window.removeEventListener('resize', scheduleRead)
-      window.cancelAnimationFrame(frame)
-    }
-  }, [])
 
   return (
-    <section className="light-lab" id={scene.id} aria-labelledby={`${id}-heading`} data-scroll-scene={canFollowStory ? '' : undefined}>
-      {canFollowStory && <SceneSkip />}
+    <section className="light-lab" id={scene.id} aria-labelledby={`${id}-heading`}>
       <div className="wrap light-lab__layout">
         <div className="light-lab__intro">
           <h2 id={`${id}-heading`} tabIndex={-1}>{scene.title}</h2>
@@ -220,44 +175,37 @@ export default function LightLab({ scene }: { scene: Scene }) {
         </div>
 
         <div className="light-lab__journey">
+          <div className="light-lab__controls">
+            <fieldset className="light-lab__options">
+              <legend>Choose a sky condition</legend>
+              <div className="light-lab__choices">
+                {skyPresets.map((preset) => (
+                  <label key={preset.key} className="light-lab__choice">
+                    <input
+                      type="radio"
+                      name={`${id}-sky`}
+                      value={preset.key}
+                      checked={preset.key === sky.key}
+                      onChange={() => setSky(preset)}
+                    />
+                    <span>{preset.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <button className="light-lab__paths" type="button" aria-pressed={showPaths} onClick={() => setShowPaths((shown) => !shown)}>
+              Light paths
+            </button>
+          </div>
           <figure className="light-lab__figure">
             <div className="light-lab__interactive">
-              <div className="light-lab__controls">
-                <fieldset className="light-lab__options">
-                  <legend>Choose a sky condition</legend>
-                  <div className="light-lab__choices">
-                    {skyPresets.map((preset) => (
-                      <label key={preset.key} className="light-lab__choice">
-                        <input
-                          type="radio"
-                          name={`${id}-sky`}
-                          value={preset.key}
-                          checked={preset.key === sky.key}
-                          onClick={() => { if (preset.key === sky.key) setSelectedSky(preset) }}
-                          onChange={() => setSelectedSky(preset)}
-                        />
-                        <span>{preset.label}</span>
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-                {canFollowStory && (
-                  <button className="light-lab__follow" type="button" aria-pressed={!selectedSky} onClick={() => setSelectedSky(selectedSky ? null : sky)}>
-                    Follow scroll
-                  </button>
-                )}
-                <button className="light-lab__follow" type="button" aria-pressed={showPaths} onClick={() => setShowPaths((shown) => !shown)}>
-                  Light paths
-                </button>
-              </div>
               <div className="light-lab__sky">
                 <LightPaths sky={sky} showPaths={showPaths} />
                 <span className="light-lab__surface" aria-hidden="true">Surface</span>
               </div>
 
               <div className="light-lab__panel">
-                <p className="light-lab__reading">{sky.description}</p>
-                <p className="light-lab__announcement" role="status">{selectedSky?.description}</p>
+                <p className="light-lab__reading" role="status">{sky.description}</p>
                 <ul className="light-lab__legend" aria-label="Light paths">
                   <li><span className="light-lab__line" aria-hidden="true" />Direct</li>
                   <li><span className="light-lab__line light-lab__line--diffuse" aria-hidden="true" />Diffuse</li>
@@ -269,9 +217,9 @@ export default function LightLab({ scene }: { scene: Scene }) {
             <figcaption className="light-lab__caption">{scene.caption}</figcaption>
           </figure>
 
-          <ol className="light-lab__steps" ref={steps}>
-            {skyPresets.map((preset, index) => (
-              <li key={preset.key} className="light-lab__step" aria-current={canFollowStory && index === storyIndex ? 'step' : undefined}>
+          <ol className="light-lab__steps">
+            {skyPresets.map((preset) => (
+              <li key={preset.key} className="light-lab__step" aria-current={preset.key === sky.key ? 'true' : undefined}>
                 <div className="light-lab__step-copy">
                   <h3>{preset.heading}</h3>
                   <p>{preset.story}</p>

@@ -166,4 +166,3 @@ img { display: block; max-width: 100%; }
   font-size: .82rem;
 }
 .scene-skip:hover { border-color: var(--smoke); }
-.light-lab[data-scroll-scene] { position: relative; }
