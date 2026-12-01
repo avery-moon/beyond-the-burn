@@ -6,9 +6,8 @@
 }
 
 .cinematic-map { --cinematic-travel: 6; }
-.cinematic-solar { --cinematic-travel: 6; }
+.cinematic-solar { --cinematic-travel: 4.5; }
 .cinematic-canopy { --cinematic-travel: 3.2; }
-.cinematic-descent { --cinematic-travel: 3; }
 .cinematic-urban { --cinematic-travel: 13; }
 
 .cinematic-stage {
@@ -21,8 +20,7 @@
   overflow: clip;
 }
 
-.cinematic-art,
-.cinematic-dissolve {
+.cinematic-art {
   position: absolute;
   inset: 0;
   z-index: -3;
@@ -38,8 +36,6 @@
 }
 
 .cinematic-map-art { background: #17333f; }
-.cinematic-dissolve { background: #dbbd98; z-index: -2; }
-.cinematic-city-dissolve { background: #e3b890; }
 
 .cinematic-stage::before {
   content: '';
@@ -69,7 +65,7 @@
 }
 
 .cinematic-copy-right { justify-self: end; }
-.cinematic-copy :is(h2,h3), .cinematic-static-findings h3 {
+.cinematic-copy :is(h2,h3), .cinematic-static-findings :is(h2,h3) {
   font: 400 clamp(2rem, 4.5vw, 4.75rem)/.99 var(--serif);
   letter-spacing: -.045em;
   text-wrap: balance;

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { publicUrl } from './shared';
-import { AtmosphericDescent, UrbanJourney } from './cinematic/Sequences';
+import { UrbanJourney } from './cinematic/Sequences';
 import './Consequences.css';
 
 const reports = [
@@ -42,7 +42,6 @@ export default function Consequences({ sources }: { sources: { id: string; url: 
   const source = sources.find((item) => item.id === report.source);
   return (
     <>
-      <AtmosphericDescent />
       <UrbanJourney />
       <section className="ground-air" id="ground-air" aria-labelledby="ground-air-title">
         <div className="ground-air-frame">

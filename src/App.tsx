@@ -10,7 +10,7 @@ import SmokePassage from './SmokePassage';
 import Agriculture from './Agriculture';
 import Consequences from './Consequences';
 import Methods from './Methods';
-import Storyboard from './Storyboard';
+import { useEdgeSceneSkip } from './SceneSkip';
 
 interface StoryDocument {
   title: string;
@@ -239,6 +239,7 @@ function Prologue({ scene, assets, sources }: { scene: Scene; assets: Asset[]; s
 }
 
 function Documentary() {
+  useEdgeSceneSkip();
   const [story, setStory] = useState<StoryData | null>(null);
   const [error, setError] = useState(false);
 
@@ -307,12 +308,6 @@ function Documentary() {
       <main>
         {opening && earth && <Opening scene={opening} story={storyDocument} earth={earth} />}
         {prologue && <Prologue scene={prologue} assets={story.assets} sources={story.sources} />}
-        <section className="story-question" aria-labelledby="sun-question">
-          <div className="wrap">
-            <h2 id="sun-question">How does smoke change sunlight?</h2>
-            <p>A smoky sky can send less sunlight straight to the ground and more light in from the sides. At Penn State, instruments measured the difference.</p>
-          </div>
-        </section>
         {Object.keys(sceneComponents).map((id) => {
           const scene = scenes.find((item) => item.id === id);
           const Component = sceneComponents[id];
@@ -329,8 +324,7 @@ function Documentary() {
       <footer className="story-footer">
         <div className="wrap footer-inner">
           <p>Scroll design inspired by <a href="https://www.nationalgeographic.com/into-the-amazon/">National Geographic’s <cite>Into the Amazon</cite></a>.</p>
-          <a href="?view=methods">Sources and methods</a>
-          <a href="?view=storyboard">Camera studies</a>
+          <a href="?view=methods">Methodology</a>
           <a href="#opening" onClick={(event) => jumpToScene(event, 'opening')}>Back to opening</a>
         </div>
       </footer>
@@ -341,6 +335,5 @@ function Documentary() {
 export default function App() {
   const view = new URLSearchParams(window.location.search).get('view');
   if (view === 'methods') return <Methods />;
-  if (view === 'storyboard') return <Storyboard />;
   return <Documentary />;
 }

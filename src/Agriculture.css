@@ -19,7 +19,8 @@
 .agriculture h2 { font: 400 clamp(2.6rem, 6.7vw, 6.1rem)/.94 var(--serif); letter-spacing: -.059em; text-wrap: balance; }
 .agriculture p { max-width: 59ch; }
 .agriculture-bee figcaption { color: var(--field-muted); font-size: var(--reference-size); padding-top: .55rem; }
-.agriculture-panel { display: block; padding-block: clamp(1.5rem, 5vw, 4rem); }
+.agriculture-panel { display: block; text-align: center; padding-block: clamp(1.5rem, 4vw, 3rem); }
+.agriculture-panel p { margin-inline: auto; text-wrap: pretty; }
 .agriculture-panel a, .agriculture-crop > a { display: inline-block; margin-top: .75rem; }
 .agriculture-reproduction { align-items: start; border-top: 1px solid #a6ba96; padding-top: clamp(2rem, 6vw, 5rem); }
 

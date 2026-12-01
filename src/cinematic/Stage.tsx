@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import type { ReelRenderer } from './landscape.js';
 import { publicUrl } from '../shared';
+import SceneSkip from '../SceneSkip';
 import './reel.css';
 
 export const clamp = (value: number) => Math.min(1, Math.max(0, value));
@@ -46,16 +47,19 @@ export function Stage({ id, label, className, refs, children }: {
   id: string;
   label: string;
   className: string;
-  refs: { section: RefObject<HTMLElement | null>; stage: RefObject<HTMLDivElement | null> };
+  refs: { section: RefObject<HTMLElement | null>; stage: RefObject<HTMLDivElement | null>; still: boolean };
   children: ReactNode;
 }) {
-  return <section id={id} className={`cinematic ${className}`} ref={refs.section} aria-label={label}>
-    <div className="cinematic-stage" ref={refs.stage}>{children}</div>
+  return <section id={id} className={`cinematic ${className}`} ref={refs.section} aria-label={label} data-scroll-scene={refs.still ? undefined : ''}>
+    <div className="cinematic-stage" ref={refs.stage}>
+      {!refs.still && <SceneSkip />}
+      {children}
+    </div>
   </section>;
 }
 
 export function SceneCanvas({ kind, progress, haze, still, fallback }: {
-  kind: 'plant' | 'descent' | 'city' | 'solar';
+  kind: 'plant' | 'city' | 'solar';
   progress: number;
   haze: number;
   still: boolean;

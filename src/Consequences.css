@@ -5,7 +5,7 @@
 .ground-air-frame img { object-fit: cover; object-position: center 46%; }
 .ground-air-frame::after { content: ''; background: linear-gradient(0deg, #101e2a 1%, #101e2acd 37%, #101e2a19 100%); z-index: -1; }
 .ground-air-frame .wrap { padding-block: clamp(3rem, 7vw, 6rem) 2rem; }
-.ground-air-frame h2, .story-ending h2, .story-question h2 { font: 400 clamp(2.9rem, 6.8vw, 7.3rem)/.94 var(--serif); letter-spacing: -.064em; text-wrap: balance; max-width: 17ch; }
+.ground-air-frame h2, .story-ending h2 { font: 400 clamp(2.9rem, 6.8vw, 7.3rem)/.94 var(--serif); letter-spacing: -.064em; text-wrap: balance; max-width: 17ch; }
 .ground-air-frame h2 + p { margin: 1.2rem 0; max-width: 48ch; }
 .ground-air-credit { font-size: var(--reference-size); color: #c5d3d9; }
 .ground-air-layout { display: grid; grid-template-columns: .92fr 1.08fr; gap: 2rem clamp(2rem, 7vw, 7rem); padding-block: 2rem clamp(3rem, 8vw, 7rem); }
@@ -23,9 +23,6 @@
 .story-ending-action { border-top: 1px solid #78909b; margin-top: clamp(2rem, 6vw, 4rem); padding-top: 1.5rem; }
 .story-ending-action h3 { font: 400 clamp(1.6rem, 3.3vw, 2.6rem)/1.12 var(--serif); margin-bottom: .6rem; }
 .story-ending-action a { display: inline-block; margin: .85rem 1.25rem 0 0; color: #b8d5d9; }
-.story-question { padding-block: clamp(1.8rem, 4.8vw, 4.5rem); color: #f4eadb; background: linear-gradient(#101c22, #101b24); }
-.story-question h2 { max-width: 23ch; font-size: clamp(2.6rem, 5.6vw, 5.75rem); }
-.story-question p { margin-top: .9rem; max-width: 59ch; }
 .evidence-reveal { animation: evidence-reveal .42s ease-out both; }
 @keyframes evidence-reveal { from { opacity: 0; transform: translateY(8px); } }
 @media (max-width: 700px) {
