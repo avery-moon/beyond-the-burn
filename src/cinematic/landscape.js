@@ -4,7 +4,7 @@ export function createLandscape(canvas, kind) {
   const gl = canvas.getContext("webgl", { antialias: true });
   if (!gl) throw Error("WebGL unavailable");
   const vs = `attribute vec3 p;attribute vec3 n;attribute vec3 c;uniform mat4 m;uniform float plant,time;varying vec3 pos,nor,col;void main(){pos=p;pos.x+=plant*max(p.y-.2,0.)*.025*sin(time*1.4+p.z*.48+p.x*.7);pos.z+=plant*max(p.y-.3,0.)*.017*cos(time*1.1+p.x*.55);nor=n;col=c;gl_Position=m*vec4(pos,1.);}`;
-  const fs = `precision highp float;varying vec3 pos,nor,col;uniform vec3 eye;uniform float haze,plant;void main(){vec3 sun=normalize(vec3(-.65,.36,-.5));vec3 normal=normalize(nor);float d=mix(max(dot(normal,sun),0.),abs(dot(normal,sun)),plant);vec3 v=normalize(eye-pos);float spec=pow(max(dot(reflect(-sun,normal),v),0.),48.);float canopy=(1.-smoothstep(.0,2.5,pos.y))*plant;float grain=fract(sin(dot(floor(pos*70.),vec3(12.9898,78.233,41.71)))*43758.5453);float light=mix(.44+d*.92, .70+d*.16,haze);float leafLight=(.42+d*1.15*(1.-haze)+haze*.53)*(1.-canopy*.48*(1.-haze));float rowShadow=smoothstep(.06,.2,abs(fract((pos.x+pos.y*.9)/1.85)-.5));leafLight*=mix(.74+.26*rowShadow,1.,haze);float wall=step(abs(normal.y),.15)*step(.29,col.r)*step(.19,col.g)*(1.-plant);float mortar=step(.93,fract(pos.y*7.5));float joint=step(.96,fract((pos.x+pos.z)*2.8+floor(pos.y*7.5)*.5));float detail=1.-wall*max(mortar,joint)*.16;vec3 lit=col*mix(light,leafLight,plant)*(.94+grain*.12)*detail+vec3(1.,.76,.42)*spec*.55*(1.-haze*.55);float f=1.-exp(-length(eye-pos)*(.0014+.0048*haze));vec3 fog=mix(vec3(.48,.60,.65),vec3(.68,.53,.39),haze);gl_FragColor=vec4(mix(lit,fog,f),1.);}`;
+  const fs = `precision highp float;varying vec3 pos,nor,col;uniform vec3 eye;uniform float haze,plant;void main(){vec3 sun=normalize(vec3(-.65,.36,-.5));vec3 normal=normalize(nor);float d=mix(max(dot(normal,sun),0.),abs(dot(normal,sun)),plant);vec3 v=normalize(eye-pos);float spec=pow(max(dot(reflect(-sun,normal),v),0.),48.);float canopy=(1.-smoothstep(.0,2.5,pos.y))*plant;float grain=fract(sin(dot(floor(pos*70.),vec3(12.9898,78.233,41.71)))*43758.5453);float light=mix(.44+d*.92, .70+d*.16,haze);float leafLight=(.42+d*1.15*(1.-haze)+haze*.53)*(1.-canopy*mix(.62,.18,haze));float rowShadow=smoothstep(.06,.2,abs(fract((pos.x+pos.y*.9)/1.85)-.5));leafLight*=mix(.74+.26*rowShadow,1.,haze);float wall=step(abs(normal.y),.15)*step(.29,col.r)*step(.19,col.g)*(1.-plant);float mortar=step(.93,fract(pos.y*7.5));float joint=step(.96,fract((pos.x+pos.z)*2.8+floor(pos.y*7.5)*.5));float detail=1.-wall*max(mortar,joint)*.16;vec3 lit=col*mix(light,leafLight,plant)*(.94+grain*.12)*detail+vec3(1.,.76,.42)*spec*.55*(1.-haze*.55);float f=1.-exp(-length(eye-pos)*(.0014+.0048*haze));vec3 fog=mix(vec3(.48,.60,.65),vec3(.68,.53,.39),haze);gl_FragColor=vec4(mix(lit,fog,f),1.);}`;
   function program(v, f) {
     let q = gl.createProgram();
     for (let [t, s] of [
@@ -354,9 +354,9 @@ export function createLandscape(canvas, kind) {
       0,
     ];
   }
-  let current = 0,
-    h = 0;
-  function draw(progress, haze, time, paused = false) {
+  let h = 0;
+  let upperView;
+  function draw(progress, haze, time, paused = false, leaf = "lower") {
     let w = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 1.5)),
       height = Math.round(
         canvas.clientHeight * Math.min(devicePixelRatio, 1.5),
@@ -366,9 +366,8 @@ export function createLandscape(canvas, kind) {
       canvas.height = height;
     }
     gl.viewport(0, 0, w, height);
-    current = progress;
     h = paused ? haze : h + (haze - h) * 0.045;
-    let p = current;
+    const p = progress;
     const shots =
       kind === "plant"
         ? [
@@ -395,6 +394,15 @@ export function createLandscape(canvas, kind) {
     f = f * f * (3 - 2 * f);
     let e = a0.e.map((v, i) => v + (b0.e[i] - v) * f),
       t = a0.t.map((v, i) => v + (b0.t[i] - v) * f);
+    if (kind === "plant") {
+      const targetView = leaf === "upper" ? 1 : 0;
+      upperView = paused || upperView === undefined
+        ? targetView
+        : upperView + (targetView - upperView) * 0.18;
+      // Follow the same path down the row at the height of the selected leaves.
+      e[1] = 0.45 + e[1] * 0.45 + upperView * 1.15;
+      t[1] = 0.72 + t[1] * 0.3 + upperView * 0.95;
+    }
     gl.disable(gl.DEPTH_TEST);
     gl.useProgram(sky);
     gl.bindBuffer(gl.ARRAY_BUFFER, sb);

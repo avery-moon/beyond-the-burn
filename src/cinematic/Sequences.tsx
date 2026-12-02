@@ -4,6 +4,7 @@ import { publicUrl } from '../shared';
 import { SceneCanvas, Stage, clamp, useStage } from './Stage';
 import { densities, useReelData } from './data';
 import type { TimelineDay } from './data';
+import type { CanopyLayer } from './landscape.js';
 
 const solarBeats = [
   { at: 0, haze: .13, title: 'Sunlight on the panels', copy: 'Penn State measured how the light changed at one station. In New England, ISO New England estimated how much electricity rooftop and other small solar systems generated across the region.' },
@@ -78,11 +79,11 @@ export function SolarSequence() {
   </Stage>;
 }
 
-export function CanopySequence({ light, children }: { light: 'direct' | 'scattered' | 'dim'; children: ReactNode }) {
+export function CanopySequence({ light, leaf, children }: { light: 'direct' | 'scattered' | 'dim'; leaf: CanopyLayer; children: ReactNode }) {
   const refs = useStage();
   return <Stage refs={refs} id="canopy-scene" label="Inside the crop canopy" className={light === 'dim' ? 'cinematic-canopy cinematic-dim' : 'cinematic-canopy'}>
     <SceneCanvas kind="plant" progress={refs.still ? .65 : refs.progress} haze={light === 'direct' ? 0 : 1} still={refs.still}
-      fallback="assets/optimized/crop-canopy.webp" />
+      fallback="assets/optimized/crop-canopy.webp" leaf={leaf} />
     <div className="cinematic-controls canopy-observations">{children}</div>
   </Stage>;
 }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Scene } from './shared';
 import { publicUrl } from './shared';
 import { CanopySequence } from './cinematic/Sequences';
+import type { CanopyLayer } from './cinematic/landscape.js';
 import './Agriculture.css';
 
 interface Crop {
@@ -42,7 +43,7 @@ export default function Agriculture({ scenes, assets, sources }: Context) {
   const reproduction = scenes.find((scene) => scene.id === 'reproduction');
   const bee = assets.find((asset) => asset.asset_id === 'bee');
   const [light, setLight] = useState<(typeof lightStates)[number]>(lightStates[0]);
-  const [leaf, setLeaf] = useState<'upper' | 'lower'>('lower');
+  const [leaf, setLeaf] = useState<CanopyLayer>('lower');
   const [crops, setCrops] = useState<Crop[]>([]);
   const [cropId, setCropId] = useState('corn');
   const [comparisonId, setComparisonId] = useState('');
@@ -79,7 +80,7 @@ export default function Agriculture({ scenes, assets, sources }: Context) {
           <h2 id="canopy-title" tabIndex={-1}>{canopy.title}</h2>
           <p>Solar panels collect light on one surface. In a cornfield, the top leaves shade the ones below. Change the light to see what reaches the lower leaves.</p>
         </div>
-        <CanopySequence light={light.id}>
+        <CanopySequence light={light.id} leaf={leaf}>
           <div>
             <fieldset>
               <legend>Compare light at the leaves</legend>

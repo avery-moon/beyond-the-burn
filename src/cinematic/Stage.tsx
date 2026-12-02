@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
-import type { ReelRenderer } from './landscape.js';
+import type { CanopyLayer, ReelRenderer } from './landscape.js';
 import { publicUrl } from '../shared';
 import SceneSkip from '../SceneSkip';
 import './reel.css';
@@ -58,17 +58,18 @@ export function Stage({ id, label, className, refs, children }: {
   </section>;
 }
 
-export function SceneCanvas({ kind, progress, haze, still, fallback }: {
+export function SceneCanvas({ kind, progress, haze, still, fallback, leaf }: {
   kind: 'plant' | 'city' | 'solar';
   progress: number;
   haze: number;
   still: boolean;
   fallback: string;
+  leaf?: CanopyLayer;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const latest = useRef({ progress, haze, still });
+  const latest = useRef({ progress, haze, still, leaf });
   const [unavailable, setUnavailable] = useState(false);
-  latest.current = { progress, haze, still };
+  latest.current = { progress, haze, still, leaf };
 
   useEffect(() => {
     const node = canvas.current;
@@ -90,11 +91,11 @@ export function SceneCanvas({ kind, progress, haze, still, fallback }: {
     function tick(now: number) {
       if (!visible || !renderer) return;
       const state = latest.current;
-      const key = [state.progress, state.haze, node!.clientWidth, node!.clientHeight].join(':');
+      const key = [state.progress, state.haze, state.leaf, node!.clientWidth, node!.clientHeight].join(':');
       if (now - last >= 32 && (!state.still || previous !== key)) {
         if (!state.still && last) time += Math.min((now - last) / 1000, .06);
         try {
-          renderer.draw(state.progress, state.haze, time, state.still);
+          renderer.draw(state.progress, state.haze, time, state.still, state.leaf);
         } catch {
           fail();
           return;
@@ -139,7 +140,8 @@ export function SceneCanvas({ kind, progress, haze, still, fallback }: {
     };
   }, [kind]);
 
-  return <div className={`cinematic-art cinematic-art-${kind}`} aria-hidden="true">
+  return <div className={`cinematic-art cinematic-art-${kind}`} aria-hidden="true"
+    data-leaf-layer={leaf} data-scattered-light={leaf && haze > 0 ? true : undefined}>
     <img src={publicUrl(fallback)} alt="" loading="lazy" decoding="async" />
     <canvas ref={canvas} hidden={unavailable} />
   </div>;

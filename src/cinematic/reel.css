@@ -164,6 +164,9 @@
 .canopy-observations legend { font-size: .875rem; margin-bottom: .35rem; padding: 0; }
 .canopy-observations button { margin: 0 .35rem .3rem 0; }
 .canopy-observations p { font-size: .875rem; }
+.cinematic-art-plant img { transform: scale(1.24); transform-origin: center top; }
+.cinematic-art-plant[data-leaf-layer="lower"] img { transform-origin: center bottom; filter: brightness(.77); }
+.cinematic-art-plant[data-scattered-light] img { filter: contrast(.85) saturate(.82); }
 .cinematic-dim .cinematic-art { filter: brightness(.54) saturate(.8); }
 .cinematic-canopy .cinematic-stage::before { background: linear-gradient(0deg,#080e15,transparent 38%); }
 
