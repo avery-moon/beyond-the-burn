@@ -21,9 +21,26 @@ interface Context {
 }
 
 const lightStates = [
-  { id: 'direct', name: 'Direct light', text: 'Upper leaves intercept much of the direct beam. Lower leaves sit in deeper shade.' },
-  { id: 'scattered', name: 'More scattered light', text: 'Light arrives from more directions and can reach some of the shaded leaves.' },
-  { id: 'dim', name: 'Very dim light', text: 'When the total light drops far enough, less is available for photosynthesis.' },
+  {
+    id: 'direct', name: 'Direct light',
+    text: 'The upper leaves catch most of the direct sunlight, leaving the lower leaves in shade.',
+    upper: 'In direct sun', lower: 'Mostly shaded',
+  },
+  {
+    id: 'scattered', name: 'More scattered light',
+    text: 'Light coming from different directions can reach more of the leaves underneath.',
+    upper: 'Light from many angles', lower: 'More light through gaps',
+  },
+  {
+    id: 'dim', name: 'Very dim light',
+    text: 'Even when light reaches the lower leaves, dense smoke can leave the whole plant with less light.',
+    upper: 'Little light', lower: 'Even less light',
+  },
+] as const;
+
+const leafLayers = [
+  { id: 'upper', name: 'Upper leaves' },
+  { id: 'lower', name: 'Lower leaves' },
 ] as const;
 
 function Sources({ ids, sources }: { ids: string[]; sources: Context['sources'] }) {
@@ -51,12 +68,6 @@ export default function Agriculture({ scenes, assets, sources }: Context) {
   const [failed, setFailed] = useState(false);
   const crop = crops.find((item) => item.id === cropId);
   const pairedCrop = crops.find((item) => item.id === comparisonId && item.id !== cropId);
-  const leafReadings = {
-    direct: { upper: 'Upper leaves intercept the direct beam first.', lower: 'The leaves above cast shade across the lower canopy.' },
-    scattered: { upper: 'Scattered light arrives at upper leaves from multiple directions.', lower: 'Scattered light can reach lower leaves through more gaps.' },
-    dim: { upper: 'Upper leaves receive less light when the whole canopy is in dim conditions.', lower: 'Lower leaves can still receive some scattered light, but there is less light overall.' },
-  };
-
   useEffect(() => {
     const controller = new AbortController();
     fetch(publicUrl('content/crops.json'), { signal: controller.signal })
@@ -78,26 +89,30 @@ export default function Agriculture({ scenes, assets, sources }: Context) {
       <section id="canopy" aria-labelledby="canopy-title" data-scroll-scene>
         <div className="wrap agriculture-intro">
           <h2 id="canopy-title" tabIndex={-1}>{canopy.title}</h2>
-          <p>Solar panels collect light on one surface. In a cornfield, the top leaves shade the ones below. Change the light to see what reaches the lower leaves.</p>
+          <p>Solar panels collect light on one surface. In a cornfield, the top leaves shade the ones below. Change the light to compare both layers, then select a layer to look closer.</p>
         </div>
         <CanopySequence light={light.id} leaf={leaf}>
           <div>
             <fieldset>
-              <legend>Compare light at the leaves</legend>
+              <legend>Choose the light</legend>
               {lightStates.map(entry => (
                 <button key={entry.id} type="button" aria-pressed={light.id === entry.id} onClick={() => setLight(entry)}>{entry.name}</button>
               ))}
             </fieldset>
             <p role="status">{light.text}</p>
           </div>
-          <div>
-            <fieldset>
-              <legend>Choose a leaf layer</legend>
-              <button type="button" aria-pressed={leaf === 'upper'} onClick={() => setLeaf('upper')}>Upper leaves</button>
-              <button type="button" aria-pressed={leaf === 'lower'} onClick={() => setLeaf('lower')}>Lower leaves</button>
-            </fieldset>
-            <p role="status">{leafReadings[light.id][leaf]}</p>
-          </div>
+          <fieldset className="canopy-layer-comparison" data-light={light.id}>
+            <legend>Light reaching each layer <span>· Illustration</span></legend>
+            <div className="canopy-layer-options">
+              {leafLayers.map(layer => (
+                <button key={layer.id} type="button" data-layer={layer.id} aria-pressed={leaf === layer.id}
+                  onClick={() => setLeaf(layer.id)}>
+                  <span className="canopy-light-paths" aria-hidden="true"><span /><span /><span /></span>
+                  <span><strong>{layer.name}</strong>{light[layer.id]}</span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
         </CanopySequence>
         <div className="wrap agriculture-panel">
           <div>

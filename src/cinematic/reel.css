@@ -164,6 +164,49 @@
 .canopy-observations legend { font-size: .875rem; margin-bottom: .35rem; padding: 0; }
 .canopy-observations button { margin: 0 .35rem .3rem 0; }
 .canopy-observations p { font-size: .875rem; }
+.canopy-layer-comparison legend span { color: #c4cbc3; }
+.canopy-layer-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+.canopy-layer-options button {
+  display: flex;
+  gap: .55rem;
+  align-items: center;
+  margin: 0;
+  min-height: 3.8rem;
+  padding: .5rem;
+  text-align: start;
+  font-size: .8rem;
+  line-height: 1.25;
+}
+.canopy-layer-options strong { display: block; margin-bottom: .18rem; font-size: .875rem; }
+.canopy-light-paths {
+  flex: 0 0 1.7rem;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: start;
+  height: 1.65rem;
+  padding: .15rem .2rem .28rem;
+  border-bottom: 2px solid #678356;
+  border-radius: 0 0 70% 70%;
+  color: #d28530;
+}
+.canopy-light-paths span {
+  width: 2px;
+  height: 100%;
+  background: currentColor;
+  border-radius: 2px;
+}
+.canopy-layer-options button[aria-pressed="false"] .canopy-light-paths { color: #ffcf82; }
+[data-light="direct"] [data-layer="lower"] .canopy-light-paths span {
+  height: 38%;
+  opacity: .4;
+}
+[data-light="direct"] [data-layer="lower"] .canopy-light-paths span:nth-child(2) { height: 68%; }
+.canopy-layer-comparison:not([data-light="direct"]) .canopy-light-paths span:first-child { transform: rotate(-28deg); }
+.canopy-layer-comparison:not([data-light="direct"]) .canopy-light-paths span:last-child { transform: rotate(28deg); }
+[data-light="scattered"] .canopy-light-paths span { opacity: .74; }
+[data-light="dim"] .canopy-light-paths span { opacity: .38; }
+[data-light="dim"] [data-layer="lower"] .canopy-light-paths span { opacity: .23; }
+
 .cinematic-art-plant img { transform: scale(1.24); transform-origin: center top; }
 .cinematic-art-plant[data-leaf-layer="lower"] img { transform-origin: center bottom; filter: brightness(.77); }
 .cinematic-art-plant[data-scattered-light] img { filter: contrast(.85) saturate(.82); }
