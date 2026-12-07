@@ -1,0 +1,56 @@
+name: Build social preview and deploy
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/social-preview.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install Pillow
+      - name: Render branded preview
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont, ImageOps
+          im=Image.new('RGB',(1200,630),'#080e15')
+          earth=Image.open('public/assets/optimized/earth-1800.webp').convert('RGB')
+          earth.thumbnail((680,600),Image.Resampling.LANCZOS)
+          im.paste(earth,(1200-earth.width,(630-earth.height)//2))
+          overlay=Image.new('RGBA',im.size)
+          d=ImageDraw.Draw(overlay)
+          for x in range(700):
+              d.line((x,0,x,630),fill=(8,14,21,int(255*max(0,min(1,(700-x)/200)))))
+          im=Image.alpha_composite(im.convert('RGBA'),overlay).convert('RGB')
+          d=ImageDraw.Draw(im)
+          serif='/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'
+          italic='/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf'
+          sans='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+          d.text((65,180),'Beyond',font=ImageFont.truetype(serif,88),fill='#f4f1e9')
+          d.text((65,282),'the Burn',font=ImageFont.truetype(italic,88),fill='#f4f1e9')
+          d.text((70,405),'The far-reaching effects of wildfire smoke',font=ImageFont.truetype(sans,23),fill='#bac8ce')
+          d.text((70,580),'Earth photograph: NASA / Apollo 17 crew',font=ImageFont.truetype(sans,15),fill='#bac8ce')
+          im.save('public/social-preview.jpg',quality=92,optimize=True)
+          PY
+      - run: npm ci && npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documentary-build
+          path: dist
+      - name: Publish build branch
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git fetch origin gh-pages
+          git worktree add /tmp/pages origin/gh-pages
+          cp -a dist/. /tmp/pages/
+          cd /tmp/pages
+          git add .
+          git diff --cached --quiet || git commit -m "Deploy documentary with social preview"
+          git push origin HEAD:gh-pages
