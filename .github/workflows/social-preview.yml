@@ -1,4 +1,5 @@
 name: Build social preview and deploy
+# Rebuild from current main with approved satellite metadata.
 on:
   workflow_dispatch:
   push:
