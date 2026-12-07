@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/social-preview.yml'
       - 'index.html'
+concurrency:
+  group: documentary-deploy
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -18,16 +21,14 @@ jobs:
       - run: pip install Pillow
       - name: Render branded preview
         run: |
+          curl --fail --location --retry 3 -A 'BeyondTheBurnPreview/1.0 (https://github.com/avery-moon/beyond-the-burn)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Wildfire_smoke_from_Canada_and_the_Boundary_Waters_fires_creates_a_hazy_sunset_behind_the_Big_Sandy_Fire_Tower_in_McGregor%2C_Minnesota_on_July_16%2C_2026_(55399564454).jpg?width=1600' -o /tmp/smoke.jpg
           python - <<'PY'
           from PIL import Image, ImageDraw, ImageFont, ImageOps
-          im=Image.new('RGB',(1200,630),'#080e15')
-          earth=Image.open('public/assets/optimized/earth-1800.webp').convert('RGB')
-          earth.thumbnail((680,600),Image.Resampling.LANCZOS)
-          im.paste(earth,(1200-earth.width,(630-earth.height)//2))
+          im=ImageOps.fit(Image.open('/tmp/smoke.jpg').convert('RGB'),(1200,630),centering=(0.5,0.5))
           overlay=Image.new('RGBA',im.size)
           d=ImageDraw.Draw(overlay)
-          for x in range(700):
-              d.line((x,0,x,630),fill=(8,14,21,int(255*max(0,min(1,(700-x)/200)))))
+          for x in range(950):
+              d.line((x,0,x,630),fill=(24,19,17,int(225*max(0,min(1,(950-x)/500)))))
           im=Image.alpha_composite(im.convert('RGBA'),overlay).convert('RGB')
           d=ImageDraw.Draw(im)
           serif='/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'
@@ -35,10 +36,11 @@ jobs:
           sans='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
           d.text((65,180),'Beyond',font=ImageFont.truetype(serif,88),fill='#f4f1e9')
           d.text((65,282),'the Burn',font=ImageFont.truetype(italic,88),fill='#f4f1e9')
-          d.text((70,405),'The far-reaching effects of wildfire smoke',font=ImageFont.truetype(sans,23),fill='#bac8ce')
-          d.text((70,580),'Earth photograph: NASA / Apollo 17 crew',font=ImageFont.truetype(sans,15),fill='#bac8ce')
-          im.save('public/social-preview.jpg',quality=92,optimize=True)
+          d.text((70,405),'The downstream impacts of wildfire smoke',font=ImageFont.truetype(sans,23),fill='#bac8ce')
+          d.text((70,580),'Photo: Lorie Shaull / CC BY 4.0 (cropped, text overlay)',font=ImageFont.truetype(sans,15),fill='#bac8ce')
+          im.save('public/social-preview-smoke.jpg',quality=92,optimize=True)
           PY
+          printf '%s\n' 'Photo: Lorie Shaull, McGregor, Minnesota, July 16, 2026. Cropped and overlaid with text and gradient.' 'https://commons.wikimedia.org/wiki/File:Wildfire_smoke_from_Canada_and_the_Boundary_Waters_fires_creates_a_hazy_sunset_behind_the_Big_Sandy_Fire_Tower_in_McGregor%2C_Minnesota_on_July_16%2C_2026_(55399564454).jpg' 'License: https://creativecommons.org/licenses/by/4.0/' > public/social-preview-credit.txt
       - run: npm ci && npm run build
       - uses: actions/upload-artifact@v4
         with:
