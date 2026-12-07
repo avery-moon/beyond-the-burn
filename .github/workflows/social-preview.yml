@@ -21,26 +21,21 @@ jobs:
       - run: pip install Pillow
       - name: Render branded preview
         run: |
-          curl --fail --location --retry 3 -A 'BeyondTheBurnPreview/1.0 (https://github.com/avery-moon/beyond-the-burn)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Wildfire_smoke_from_Canada_and_the_Boundary_Waters_fires_creates_a_hazy_sunset_behind_the_Big_Sandy_Fire_Tower_in_McGregor%2C_Minnesota_on_July_16%2C_2026_(55399564454).jpg?width=1600' -o /tmp/smoke.jpg
           python - <<'PY'
           from PIL import Image, ImageDraw, ImageFont, ImageOps
-          im=ImageOps.fit(Image.open('/tmp/smoke.jpg').convert('RGB'),(1200,630),centering=(0.5,0.5))
-          overlay=Image.new('RGBA',im.size)
-          d=ImageDraw.Draw(overlay)
-          for x in range(950):
-              d.line((x,0,x,630),fill=(24,19,17,int(225*max(0,min(1,(950-x)/500)))))
-          im=Image.alpha_composite(im.convert('RGBA'),overlay).convert('RGB')
+          S=2
+          im=Image.new('RGB',(2400,1260),'#141c1d')
+          photo=Image.open('public/assets/optimized/smoke26-1800.webp').convert('RGB')
+          photo=ImageOps.fit(photo,(2400,880),Image.Resampling.LANCZOS,centering=(0.5,0.5))
+          im.paste(photo,(0,0))
           d=ImageDraw.Draw(im)
           serif='/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'
-          italic='/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf'
           sans='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-          d.text((65,180),'Beyond',font=ImageFont.truetype(serif,88),fill='#f4f1e9')
-          d.text((65,282),'the Burn',font=ImageFont.truetype(italic,88),fill='#f4f1e9')
-          d.text((70,405),'The downstream impacts of wildfire smoke',font=ImageFont.truetype(sans,23),fill='#bac8ce')
-          d.text((70,580),'Photo: Lorie Shaull / CC BY 4.0 (cropped, text overlay)',font=ImageFont.truetype(sans,15),fill='#bac8ce')
-          im.save('public/social-preview-smoke.jpg',quality=92,optimize=True)
+          d.text((76,904),'Beyond the Burn',font=ImageFont.truetype(serif,112),fill='#f5f1e8')
+          d.text((82,1050),'The downstream impacts of wildfire smoke',font=ImageFont.truetype(sans,52),fill='#e2e4dc')
+          d.text((82,1168),'July 14, 2026 · NOAA-21 VIIRS · NASA Earth Observatory / Lauren Dauphin',font=ImageFont.truetype(sans,30),fill='#b9c6c4')
+          im.resize((1200,630),Image.Resampling.LANCZOS).save('public/social-preview-satellite.png',optimize=True)
           PY
-          printf '%s\n' 'Photo: Lorie Shaull, McGregor, Minnesota, July 16, 2026. Cropped and overlaid with text and gradient.' 'https://commons.wikimedia.org/wiki/File:Wildfire_smoke_from_Canada_and_the_Boundary_Waters_fires_creates_a_hazy_sunset_behind_the_Big_Sandy_Fire_Tower_in_McGregor%2C_Minnesota_on_July_16%2C_2026_(55399564454).jpg' 'License: https://creativecommons.org/licenses/by/4.0/' > public/social-preview-credit.txt
       - run: npm ci && npm run build
       - uses: actions/upload-artifact@v4
         with:
