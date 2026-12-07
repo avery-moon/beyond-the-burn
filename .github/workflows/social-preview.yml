@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/social-preview.yml'
+      - 'index.html'
 permissions:
   contents: write
 jobs:
